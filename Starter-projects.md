@@ -37,3 +37,4 @@ Please email pyston-dev@pyston.org if you're thinking about working on any of th
 - Class inheritance
 - Adding a real command-line-handling library
 - Function parameter handling (keywords, defaults, *args, **kw)
+- GC improvements (current GC is a very simple mark-and-sweep and often dominates runtime)
