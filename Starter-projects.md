@@ -1,4 +1,4 @@
-This is a list of open projects; ideally they should be converted to Issues so that they can be tracked instead of this page simply falling out of date.  For anything that is not an Issue (ie not trackable), feel free to email pyston-dev@pyston.org to see what the progress is.
+This is a list of open projects; ideally they should be converted to Issues so that they can be tracked instead of this page simply falling out of date.  For anything that is not an Issue (ie not trackable), feel free to email pyston-dev@pyston.org to see what the progress is and get started.
 
 ## Should be straightforward:
 - Add "delete" statements.
