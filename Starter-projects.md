@@ -1,0 +1,36 @@
+This is a list of open projects; ideally they should be converted to Issues so that they can be tracked instead of this page simply falling out of date.
+
+## Should be straightforward:
+- Add "delete" statements.
+ - `delete a[idx]` should be pretty easy
+ - `delete a.x` is somewhat harder
+ - `delete a` is probably the hardest
+- `a in c` expressions
+- Type-specialize more of the stdlib
+ - The inline cache rewriter can determine a specific specialization of a function to use, but right now only the specializations only exist for some methods.  Check out `runtime/int.cpp` for some examples: at the time of writing this, `__add__` is type specialized, but `__eq__` is not and will always do some class checking even if the rewriter knows it can be avoided.
+- Pick a relatively-simple program or script and see what it would take to get it working.
+- Add more import functionality
+ - Importing from packages
+ - Relative imports
+ - import *
+- lambdas
+- repr (backtick) expressions
+- set, dict comprehensions
+- only use a single alloca for all varargs scratch in a single function (analogous to IC scratch)
+- [Improve Machine Function Naming](https://github.com/dropbox/pyston/issues/37)
+- getattr(), setattr()
+
+## Medium projects:
+
+- Convert more of the runtime to use Rewriter2 instead of Rewriter
+ - Rewriter2 is easier to use, produces better code, and best of all doesn't break debug info
+- Add LTO to the build system (not sure how much this would help)
+- eval(), exec()
+- Add type recording + speculation to more expression types
+
+## Not really started projects:
+
+Please email pyston-dev@pyston.org if you're thinking about working on any of these since they require broader changes:
+
+- Closures
+- Class inheritance
