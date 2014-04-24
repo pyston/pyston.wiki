@@ -28,9 +28,11 @@ This is a list of open projects; ideally they should be converted to Issues so t
 - eval(), exec()
 - Add type recording + speculation to more expression types
 
-## Not really started projects:
+## Not really starter projects:
 
 Please email pyston-dev@pyston.org if you're thinking about working on any of these since they require broader changes:
 
 - Closures
 - Class inheritance
+- Adding a real command-line-handling library
+- Function parameter handling (keywords, defaults, *args, **kw)
