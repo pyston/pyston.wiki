@@ -7,13 +7,14 @@ This is a list of open projects; ideally they should be converted to Issues so t
  - `delete a` is probably the hardest
 - `a in c` expressions
 - Type-specialize more of the stdlib
- - The inline cache rewriter can determine a specific specialization of a function to use, but right now only the specializations only exist for some methods.  Check out `runtime/int.cpp` for some examples: at the time of writing this, `__add__` is type specialized, but `__eq__` is not and will always do some class checking even if the rewriter knows it can be avoided.
+ - The inline cache rewriter can determine a specific specialization of a function to use, but right now the specializations only exist for some methods.  Check out `runtime/int.cpp` for some examples: at the time of writing, `__add__` is type specialized and the rewriter can pick an 'int+int' version, but `__eq__` is not and will always do some class checking even if the rewriter knows both sides are ints.
 - Pick a relatively-simple program or script and see what it would take to get it working.
 - Add more import functionality
  - Importing from packages
  - Relative imports
  - import *
 - lambdas
+ - `lambda [arg expr]: [value expr]` is syntactic sugar for `def f([arg expr]): return [value expr]`, and so can be handled using the existing function def handling code.
 - repr (backtick) expressions
 - set, dict comprehensions
 - only use a single alloca for all varargs scratch in a single function (analogous to IC scratch)
