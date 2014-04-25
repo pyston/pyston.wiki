@@ -19,7 +19,7 @@ This is a list of open projects; ideally they should be converted to Issues so t
 - set, dict comprehensions
 - only use a single alloca for all varargs scratch in a single function (analogous to IC scratch)
 - [Improve Machine Function Naming](https://github.com/dropbox/pyston/issues/37)
-- getattr(), setattr()
+- getattr(), setattr() [might be implemented already]
 
 ## Medium projects:
 
