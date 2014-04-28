@@ -13,7 +13,7 @@ This is a list of open projects; ideally they should be converted to Issues so t
  - Importing from packages
  - Relative imports
  - import *
-- lambdas
+- [lambdas](https://github.com/dropbox/pyston/issues/40)
  - `lambda [arg expr]: [value expr]` is syntactic sugar for `def f([arg expr]): return [value expr]`, and so can be handled using the existing function def handling code.
 - repr (backtick) expressions
 - set, dict comprehensions
