@@ -5,7 +5,7 @@ This is a list of open projects; ideally they should be converted to Issues so t
 - Look at currently-disabled tests (`grep "expected: fail" -r ../test/tests`)
 - Pick a benchmark you're interested in and [profile it](https://github.com/dropbox/pyston/blob/master/docs/PROFILING)
 
-## Should be straightforward:
+### Should be straightforward:
 - Add "delete" statements.
  - `delete a[idx]` should be pretty easy
  - `delete a.x` is somewhat harder
@@ -25,7 +25,7 @@ This is a list of open projects; ideally they should be converted to Issues so t
 - [Improve Machine Function Naming](https://github.com/dropbox/pyston/issues/37)
 - getattr(), setattr() [might be implemented already]
 
-## Medium projects:
+### Medium projects:
 
 - Convert more of the runtime to use Rewriter2 instead of Rewriter
  - Rewriter2 is easier to use, produces better code, and best of all doesn't break debug info
@@ -33,7 +33,7 @@ This is a list of open projects; ideally they should be converted to Issues so t
 - eval(), exec()
 - Add type recording + speculation to more expression types
 
-## Not really starter projects:
+### Not really starter projects:
 
 Please email pyston-dev@pyston.org if you're thinking about working on any of these since they require broader changes:
 
