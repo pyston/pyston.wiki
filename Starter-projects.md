@@ -1,5 +1,10 @@
 This is a list of open projects; ideally they should be converted to Issues so that they can be tracked instead of this page simply falling out of date.  For anything that is not an Issue (ie not trackable), feel free to email pyston-dev@pyston.org to see what the progress is and get started.
 
+#### General ways to find things to do
+- Pick a relatively-simple program or script and see what it would take to get it working.
+- Look at currently-disabled tests (`grep "expected: fail" -r ../test/tests`)
+- Pick a benchmark you're interested in and [profile it](https://github.com/dropbox/pyston/blob/master/docs/PROFILING)
+
 ## Should be straightforward:
 - Add "delete" statements.
  - `delete a[idx]` should be pretty easy
@@ -8,7 +13,6 @@ This is a list of open projects; ideally they should be converted to Issues so t
 - `a in c` expressions
 - Type-specialize more of the stdlib
  - The inline cache rewriter can determine a specific specialization of a function to use, but right now the specializations only exist for some methods.  Check out `runtime/int.cpp` for some examples: at the time of writing, `__add__` is type specialized and the rewriter can pick an 'int+int' version, but `__eq__` is not and will always do some class checking even if the rewriter knows both sides are ints.
-- Pick a relatively-simple program or script and see what it would take to get it working.
 - Add more import functionality
  - Importing from packages
  - Relative imports
@@ -38,3 +42,4 @@ Please email pyston-dev@pyston.org if you're thinking about working on any of th
 - Adding a real command-line-handling library
 - Function parameter handling (keywords, defaults, *args, **kw)
 - GC improvements (current GC is a very simple mark-and-sweep and often dominates runtime)
+- Adding a real parser (current "parser" shells out to a python script to run under CPython)
