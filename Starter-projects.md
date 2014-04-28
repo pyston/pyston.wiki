@@ -43,3 +43,6 @@ Please email pyston-dev@pyston.org if you're thinking about working on any of th
 - Function parameter handling (keywords, defaults, *args, **kw)
 - GC improvements (current GC is a very simple mark-and-sweep and often dominates runtime)
 - Adding a real parser (current "parser" shells out to a python script to run under CPython)
+- Adding a new codegen backend that takes LLVM IR and quickly produces unoptimized machine code.
+ - Background: LLVM's code generation produces exceptional machine code, but takes a decent amount of time even with no optimizations.  This makes sense for code that gets executed a large number of times, but it'd be nice to have a lower compilation tier for code we only expect to get run once or twice.
+ - Example of a similar project, that perhaps could be included instead of writing a new one: https://github.com/mseaborn/tiny-llvm-codegen
