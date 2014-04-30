@@ -6,7 +6,6 @@ This is a list of open projects; ideally they should be converted to Issues so t
 - Pick a benchmark you're interested in and [profile it](https://github.com/dropbox/pyston/blob/master/docs/PROFILING)
 
 ### Should be straightforward:
-- `a in c` expressions
 - Type-specialize more of the stdlib
  - The inline cache rewriter can determine a specific specialization of a function to use, but right now the specializations only exist for some methods.  Check out `runtime/int.cpp` for some examples: at the time of writing, `__add__` is type specialized and the rewriter can pick an 'int+int' version, but `__eq__` is not and will always do some class checking even if the rewriter knows both sides are ints.
  - The specializations can be based on argument types (ex "int + int" vs "int + float" vs "int + unknown"), and based on allowable return types
@@ -18,6 +17,7 @@ This is a list of open projects; ideally they should be converted to Issues so t
 - only use a single alloca for all varargs scratch in a single function (analogous to IC scratch)
 - [Improve Machine Function Naming](https://github.com/dropbox/pyston/issues/37)
 - getattr(), setattr() [might be implemented already]
+- Implement more stdlib functionality (ex dict, set functions, etc)
 
 ### Medium projects:
 
