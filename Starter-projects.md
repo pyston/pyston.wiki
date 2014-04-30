@@ -24,7 +24,7 @@ This is a list of open projects; ideally they should be converted to Issues so t
 - Add some of the last few syntax constructs
  - These projects often don't require that much code, but since they add new AST nodes, they touch all parts of the system.  Here's a primitive explanation of the work involved for "del" statements [from the mailing list](http://lists.pyston.org/pipermail/pyston-dev/2014-April/000012.html).
  - [lambdas](https://github.com/dropbox/pyston/issues/40)
-  - `lambda [arg expr]: [value expr]` is syntactic sugar for `def f([arg expr]): return [value expr]`, and so can be handled using the existing function def handling code.
+   - `lambda [arg expr]: [value expr]` is syntactic sugar for `def f([arg expr]): return [value expr]`, and so can be handled using the existing function def handling code.
  - repr (backtick) expressions
  - set, dict comprehensions
  - Add "delete" statements.
