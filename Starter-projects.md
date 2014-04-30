@@ -6,27 +6,31 @@ This is a list of open projects; ideally they should be converted to Issues so t
 - Pick a benchmark you're interested in and [profile it](https://github.com/dropbox/pyston/blob/master/docs/PROFILING)
 
 ### Should be straightforward:
-- Add "delete" statements.
- - `delete a[idx]` should be pretty easy
- - `delete a.x` is somewhat harder
- - `delete a` is probably the hardest
 - `a in c` expressions
 - Type-specialize more of the stdlib
  - The inline cache rewriter can determine a specific specialization of a function to use, but right now the specializations only exist for some methods.  Check out `runtime/int.cpp` for some examples: at the time of writing, `__add__` is type specialized and the rewriter can pick an 'int+int' version, but `__eq__` is not and will always do some class checking even if the rewriter knows both sides are ints.
+ - The specializations can be based on argument types (ex "int + int" vs "int + float" vs "int + unknown"), and based on allowable return types
+- Add more type annotations to the stdlib (new functions should have the annotations added, but old ones might be unannotated)
 - Add more import functionality
  - Importing from packages
  - Relative imports
  - import *
-- [lambdas](https://github.com/dropbox/pyston/issues/40)
- - `lambda [arg expr]: [value expr]` is syntactic sugar for `def f([arg expr]): return [value expr]`, and so can be handled using the existing function def handling code.
-- repr (backtick) expressions
-- set, dict comprehensions
 - only use a single alloca for all varargs scratch in a single function (analogous to IC scratch)
 - [Improve Machine Function Naming](https://github.com/dropbox/pyston/issues/37)
 - getattr(), setattr() [might be implemented already]
 
 ### Medium projects:
 
+- Add some of the last few syntax constructs
+ - These projects often don't require that much code, but since they add new AST nodes, they touch all parts of the system.  Here's a primitive explanation of the work involved for "del" statements [from the mailing list](http://lists.pyston.org/pipermail/pyston-dev/2014-April/000012.html).
+ - [lambdas](https://github.com/dropbox/pyston/issues/40)
+  - `lambda [arg expr]: [value expr]` is syntactic sugar for `def f([arg expr]): return [value expr]`, and so can be handled using the existing function def handling code.
+ - repr (backtick) expressions
+ - set, dict comprehensions
+ - Add "delete" statements.
+  - `delete a[idx]` should be pretty easy
+  - `delete a.x` is somewhat harder
+  - `delete a` is probably the hardest (touches variable definedness + liveness)
 - Convert more of the runtime to use Rewriter2 instead of Rewriter
  - Rewriter2 is easier to use, produces better code, and best of all doesn't break debug info
 - Add LTO to the build system (not sure how much this would help)
