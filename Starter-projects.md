@@ -1,7 +1,7 @@
 This is a list of open projects; ideally they should be converted to Issues so that they can be tracked instead of this page simply falling out of date.  For anything that is not an Issue (ie not trackable), feel free to email pyston-dev@pyston.org to see what the progress is and get started.
 
 #### General ways to find things to do
-- Pick a relatively-simple program or script and see what it would take to get it working.
+- Pick a relatively-simple program or script and see what it would take to get it working (run pyston_dbg on it and see what breaks).
 - Look at currently-disabled tests (`grep "expected: fail" -r ../test/tests`)
 - Pick a benchmark you're interested in and [profile it](https://github.com/dropbox/pyston/blob/master/docs/PROFILING)
 
