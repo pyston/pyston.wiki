@@ -28,9 +28,9 @@ This is a list of open projects; ideally they should be converted to Issues so t
  - repr (backtick) expressions
  - set, dict comprehensions
  - Add "delete" statements.
-  - `delete a[idx]` should be pretty easy
-  - `delete a.x` is somewhat harder
-  - `delete a` is probably the hardest (touches variable definedness + liveness)
+   - `delete a[idx]` should be pretty easy
+   - `delete a.x` is somewhat harder
+   - `delete a` is probably the hardest (touches variable definedness + liveness)
 - Convert more of the runtime to use Rewriter2 instead of Rewriter
  - Rewriter2 is easier to use, produces better code, and best of all doesn't break debug info
 - Add LTO to the build system (not sure how much this would help)
