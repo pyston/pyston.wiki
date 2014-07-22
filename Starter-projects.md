@@ -11,9 +11,9 @@ This is a list of open projects; it's not kept horribly up to date, so if in dou
  - The specializations can be based on argument types (ex "int + int" vs "int + float" vs "int + unknown"), and based on allowable return types
 - Add more type annotations to the stdlib (new functions should have the annotations added, but old ones might be unannotated)
 - dict(**kwargs)
-- file.__iter__
+- file.\_\_iter__
 - xrange with negative arguments
-- dict.__contains
+- dict.\_\_contains__
 - import *
 - collections module
 - two- and three-argument 'raise' statements
