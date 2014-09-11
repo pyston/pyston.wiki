@@ -9,6 +9,8 @@
 - Add LLVM-level optimization hints ("readonly", "readnone", etc) to runtime functions
 - Set GMP (our bigint library) to use our GC as its allocator
 - More support for old-style classes
+- Add more of the CPython C API functions
+ - Note: this is usually straightforward but there are some details to get right about about bridging between C API mode and Pyston mode.
 
 ### Medium projects:
 
