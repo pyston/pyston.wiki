@@ -1,0 +1,3 @@
+Pyston supports "native" C API support.  This means that we are able to directly pass Pyston objects through the C API without wrapping; specifically, PyObject* is the same as the Box* type we use internally.
+
+Worth noting though, is that although we have data type unification, we do not have function protocol unification.  It is generally not ok to directly call into a Pyston function from a C API function, or vice versa.  This comes from differences in exception handling model, and concurrency model.  (We have the ability to support separate concurrency models, though in practice they are the same.)
