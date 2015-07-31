@@ -1,4 +1,4 @@
-Pyston is still a young project, so its documentation is what we can charitably call "constantly improving".  The best way to get started is to just jump in, and to email pyston-dev@pyston.org if you have any questions.
+Pyston is still a young project, so its documentation is what we can charitably call "constantly improving".  The best way to get started is to just jump in, and to IM us [on Gitter](https://gitter.im/dropbox/pyston) if you have any questions.
 
 #### General ways to find things to do
 - Pick a relatively-simple program or script and see what it would take to get it working (run pyston_dbg on it and see what breaks).
