@@ -1,0 +1,3 @@
+## Pyston heap objects and non-heap objects.
+
+Pyston has it's own heap in which some objects (mostly Python Boxes) are allocated. While a lot of these objects are C++ classes, the C++ destructor on those objects do not get called since those objects are garbage collected (for objects that really need a destructor, we can assign a function to `tp_dealloc` and if the only thing it does is free objects it owns, it can be make a `is_safe_tp_dealloc`).
