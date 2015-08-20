@@ -22,7 +22,7 @@ Our compilation pipeline looks roughly like this:
 Python source -> Python AST -> Python CFG -> execution
 ```
 
-The "CFG" uses a similar representation as the AST stage, but with many constructs deconstructed to lower-level ones.  In particular
+The "CFG" uses a similar representation as the AST stage, but with many constructs broken into lower-level ones.  In particular
 - Control-flow is explicitly represented as jumps between basic blocks
 - Every statement represents a single operation; nested expressions are broken apart and intermediate results are assigned to temporaries
 - Certain constructs are completely desugared, such as list/generator comprehensions or boolean expressions.
@@ -54,7 +54,7 @@ We also have the ability to *deoptimize* (or "deopt") from the higher tiers to t
 
 The runtime is the second major part of Pyston, the other being the [JIT engine](#jit-engine).  The runtime lives in from_cpython, src/runtime, and src/gc.
 
-Pyston's runtime is based on the CPython runtime, and the vast majority of it is copied directly from CPython's source code with little or no modifications.  The from_cpython directory contains files that were copied in-whole from CPython, but the files in src/runtime also contain many individual methods from CPython.  Staying close to the CPython implementation has made it possible for us to natively support the Python C API (which is just having access to CPython's functions), and have support for many more functions than we could support ourselves.
+Pyston's runtime is based on the CPython runtime, and the vast majority of it is copied directly from CPython's source code with little or no modifications.  The from_cpython directory contains files that were copied in-whole from CPython, but the files in src/runtime also contain many individual methods from CPython.  Staying close to the CPython implementation has made it possible for us to natively support the Python C API (which is just having access to CPython's functions), and have support for many more functions than we could implement ourselves.
 
 If you're interested in working on the Pyston runtime (which is usually where we suggest people start), I'd recommend getting at least some basic familiarity with the CPython codebase.  Our codebase increasingly resembles theirs, and their concepts show up in our codebase.
 
