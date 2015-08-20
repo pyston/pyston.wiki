@@ -119,7 +119,7 @@ For improved performance, Pyston contains a [custom C++ unwinder](https://github
 
 ### Garbage Collector
 
-Pyston uses a *conservative garbage collector* instead of CPython's reference counting.  We use a conservative scanner to identify stack roots, and then precisely scan Python objects.  We support extension-defined objects using the conservative scanner as well, since they are defined using C-level `struct` definitions and we can't know which fields are GC pointers.  (Note: we plan on experimenting with a clang plugin that will detect GC references in the source code and then generating precise scanners for extension objects as well.)  We currently use a stop-the-work mark-and-sweep collector, which can be found in src/gc
+Pyston uses a *conservative garbage collector* instead of CPython's reference counting.  We use a conservative scanner to identify stack roots, and then precisely scan Python objects.  We support extension-defined objects using the conservative scanner as well, since they are defined using C-level `struct` definitions and we can't know which fields are GC pointers.  (Note: we plan on experimenting with a clang plugin that will detect GC references in the source code and then generating precise scanners for extension objects as well.)  We currently use a stop-the-world mark-and-sweep collector, which can be found in src/gc
 
 ### Interaction between C++ and Python
 
