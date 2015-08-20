@@ -10,4 +10,4 @@
 
 3. ** Do you have a GIL? **
 
-    [Yes](Development-Guide#threadingg)
+    [Yes](Development-Guide#threading)
