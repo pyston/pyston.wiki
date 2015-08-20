@@ -7,7 +7,7 @@
   - [Rewriting](#rewriting)
   - [Exception handling](#exception-handling)
   - [Garbage collection](#garbage-collector)
-  - [C++ and Python](#interaction-between-c++-and-python)
+  - [C++ and Python](#interaction-between-c-and-python)
   - [Threading](#threading)
 
 ## JIT engine
