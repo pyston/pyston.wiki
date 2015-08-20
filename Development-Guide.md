@@ -53,3 +53,9 @@ We have a couple ways of moving between the three different tiers.  The most com
 We also have the ability to "OSR" out of a function: some functions run for a long time, so we also count the number of loop iterations taken and will tier up if a threshold is hit.  Doing this from the interpreter->bjit is cheap, and we will do this after 25 loop iterations.  Doing this from the bjit->llvm jit is quite expensive, since it requires having a special version of the function available that has an entry point at the appropriate loop backedge.
 
 We also have the ability to *deoptimize* (or "deopt") from the higher tiers to the lower ones.  The bjit never needs this, but the llvm jit can emit speculations that may end up not being true at runtime.  We will emit guards that check the relevant conditions, and if they fail we bail out to the interpreter (which can then tier back up).  We also have the ability to deopt from inside the runtime, but it's currently not used.
+
+# Runtime
+
+Pyston's runtime is based on the CPython runtime.  Most of the core object model behaviors have been reimplemented to support [[rewriting]], a number of the builtin types have been reimplemented (int, str, long).
+
+### Rewriting
