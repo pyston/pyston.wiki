@@ -7,8 +7,8 @@ We have an [active Gitter IM channel](https://gitter.im/dropbox/pyston), so feel
 - Look at currently-disabled tests (`grep "expected: fail" -r test/tests`)
 - Pick a benchmark you're interested in and [profile it](https://github.com/dropbox/pyston/blob/master/docs/PROFILING)
 
-We're also happy to suggest projects to those interested.
-
+We're also happy to suggest projects to those interested.  We also have a collection of [development tips](
+https://github.com/dropbox/pyston/blob/master/docs/TIPS.md).
 
 ## Technical overview
 
@@ -61,11 +61,29 @@ If you're interested in working on the Pyston runtime (which is usually where we
 There are a number of important differences from CPython's runtime though:
 - most of the core dispatching functions have been reimplemented to support [rewriting](#rewriting)
 - a number of the builtin types have been reimplemented
-- we support using [C++ exceptions](#exception_handling) to throw Python exceptions
-- we use a [Garbage Collector](#garbage_collector) instead of reference counting
+- we support using [C++ exceptions](#exception-handling) to throw Python exceptions
+- we use a [Garbage Collector](#garbage-collector) instead of reference counting
+- our [argument passing](#argument-passing) convention is different
 
 ### Rewriting
 
+We use [inline caches](https://en.wikipedia.org/wiki/Inline_caching) to make dynamic operations fast: the jit (both the bjit and the llvm jit support this) will emit a series of nops that the runtime will fill in (a "patchpoint").  The nop region initially contains only a call to the generic runtime dispatch function, and the runtime will then try to fill in the instructions with a faster sequence that is specialized to the particular values that can occur.
+
+We used to emit fixed code sequences for certain operations, but we quickly wanted to have more unique code sequences than this method would be able to generate.  After some experimentation, we ended up with the current Rewriter: a mini tracing JIT that gets threaded throughout the runtime.  The naming is a bit of a legacy; it was originally intended for simple rewriting of patchpoints with simple code sequences, but now supports pretty complicated tracing scenarios.  We also use the verb "rewriting" mostly synonymously with "tracing"; "adding rewriting" to a function means giving that function the ability to interact with the tracing jit, which typically means that more traces will now succeed rather than failing during the tracing stage.
+
+The rewriting state is explicitly passed around between runtime functions, and a function has to explicitly emit a trace for its behavior.
+
+The rewriter is pretty powerful at this point, but still has a number of significant restrictions.  If you're interested in adding rewriting to anything, please ask in the gitter channel.
+
 ### Exception Handling
+[wip]
+https://github.com/dropbox/pyston/blob/master/docs/EXCEPTION-SAFETY.md
+https://github.com/dropbox/pyston/blob/master/docs/UNWINDING.md
 
 ### Garbage Collector
+
+Pyston uses a *conservative garbage collector* instead of CPython's reference counting.  We use a conservative scanner to identify stack roots, and then precisely scan Python objects.  We support extension-defined objects using the conservative scanner as well, since they are defined using C-level `struct` definitions and we can't know which fields are GC pointers.  (Note: we plan on experimenting with a clang plugin that will detect GC references in the source code and then generating precise scanners for extension objects as well.)  We currently use a stop-the-work mark-and-sweep collector, which can be found in src/gc
+
+### Threading
+
+Pyston uses a global interpreter lock (or "GIL"), similar to CPython.  We [experimented with a GIL-free mode](http://blog.kevmod.com/2014/06/results-of-gil-experiments-in-pyston/), but my (kmod) impression is that this is not solvable given current Python semantics and programs (strong atomicity and memory ordering guarantees).
