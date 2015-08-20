@@ -29,7 +29,7 @@ The "CFG" uses a similar representation as the AST stage, but with many construc
 
 It is similar to a bytecode system except that it reuses the AST data structures for convenience.  We would like at some point to migrate to an actual bytecode system, but for now it works well even if it's a bit messy.
 
-#### Execution
+### Execution
 
 We have three execution tiers at the moment:
 - An AST interpreter
@@ -42,7 +42,7 @@ The baseline JIT (or "bjit") is closely tied to the interpreter: it works by tak
 
 The LLVM JIT is the highest tier and provides the best performance, but incurs the cost of running the LLVM compiler.  Its main advantage is that it is able to use the type information collected by the lower tiers, and speculate on the types of various expressions.  It also has a couple other features that in theory could be ported to the baseline jit, but for the moment lead to it being faster.
 
-#### Tiering
+### Tiering
 
 We have a couple ways of moving between the three different tiers.  The most common is that after a function has been executed enough times in one tier, it will switch to the next tier up.  The threshold is 25 executions for the interpreter->bjit, and 1000 executions for the bjit->llvm jit.
 
