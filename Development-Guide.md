@@ -16,11 +16,9 @@ We have an [active Gitter IM channel](https://gitter.im/dropbox/pyston), so feel
 We're also happy to suggest projects to those interested.  We also have a collection of [development tips](
 https://github.com/dropbox/pyston/blob/master/docs/TIPS.md).
 
-## Technical overview
-
-Pyston roughly breaks down into two main components: our JIT engine (which lives in src/codegen and src/analysis, also called "codegen" as a whole) and the associated runtime (from_cpython, src/runtime, and src/gc).
-
 ## JIT engine
+
+The JIT engine is one of the two major parts of Pyston, the other being the [runtime](#runtime).  The JIT engine (or "codegen") lives in src/codegen and src/analysis.
 
 ### Pipeline
 
@@ -60,6 +58,8 @@ We also have the ability to *deoptimize* (or "deopt") from the higher tiers to t
 
 # Runtime
 
+The runtime is the second major part of Pyston, the other being the [JIT engine](#jit-engine).  The runtime lives in from_cpython, src/runtime, and src/gc.
+
 Pyston's runtime is based on the CPython runtime, and the vast majority of it is copied directly from CPython's source code with little or no modifications.  The from_cpython directory contains files that were copied in-whole from CPython, but the files in src/runtime also contain many individual methods from CPython.  Staying close to the CPython implementation has made it possible for us to natively support the Python C API (which is just having access to CPython's functions), and have support for many more functions than we could support ourselves.
 
 If you're interested in working on the Pyston runtime (which is usually where we suggest people start), I'd recommend getting at least some basic familiarity with the CPython codebase.  Our codebase increasingly resembles theirs, and their concepts show up in our codebase.
@@ -83,9 +83,45 @@ The rewriting state is explicitly passed around between runtime functions, and a
 The rewriter is pretty powerful at this point, but still has a number of significant restrictions.  If you're interested in adding rewriting to anything, please ask in the gitter channel.
 
 ### Exception Handling
-[wip]
-https://github.com/dropbox/pyston/blob/master/docs/EXCEPTION-SAFETY.md
-https://github.com/dropbox/pyston/blob/master/docs/UNWINDING.md
+
+Pyston's exception handling is currently under active development, and so is in flux and a bit messy at the moment.  This is because we support two mechanisms for implementing Python exceptions:
+- Throwing them as C++ exceptions.
+- Using return codes to specify that an exception occurred.
+
+The first method, using C++ exceptions, was the first one implemented in Pyston so they are sometimes called "Pyston exceptions".  The second one is how exceptions are implemented in CPython and what we have to do to interact via the C API, so we call them "c api exceptions" or sometimes "cpython exceptions".
+
+Each function needs to be consistent about how it throws exceptions to its caller.  C++-exception-throwing functions ("Pyston-style functions") must never return NULL and throw all their exceptions via C++ unwinding.  Return-code-returning functions ("capi-style functions") must never throw exceptions and need to instead return a special value (typically `NULL`) to signify that an error occurred.  These functions should be marked as `noexcept` to signal that they use return codes.  There is also a naming convention difference: Pyston-style functions should use camelCase (our preferred style), and capi-style functions should use snake_case (CPython's preferred style).  This helps make it easier to see when an exception-style mismatch is occurring.
+
+When calling a function with a different exception-throwing style than the current one, some translation is needed.  To call a C++-style function from a return-code-based one, the code will typically look like:
+```C++
+Box* r;
+try {
+    r = callThrowingFunction();
+} except (ExcInfo e) {
+    setCAPIException(e);
+    return NULL;
+}
+```
+
+Calling a CAPI style function from a C++ style one looks like
+
+```C++
+Box* r = call_returncode_function();
+if (!r)
+    throwCAPIException();
+```
+
+C++ exceptions are faster when no exceptions are thrown (in theory they are "zero cost"), but are very expensive to throw.  We have profiling to determine which statements and functions are likely to throw exceptions, and we make sure to compile those parts of the program using return-code-based exceptions.  This leads to a situation where most of our runtime has to support being called with either exception style.
+
+We support this by templatizing many runtime functions on the `ExceptionStyle` that they get called with.  This works well (we can get the best of both worlds), but leads to pretty messy code with a decent amount of boilerplate.  When dealing with exception-handling, make sure to find similar examples in the codebase to copy from.
+
+#### Custom C++ unwinder
+
+For improved performance, Pyston contains a [custom C++ unwinder](https://github.com/dropbox/pyston/blob/master/docs/UNWINDING.md).  We were able to improve performance by cutting out some features of a normal C++ unwinder, but there are some [restrictions](https://github.com/dropbox/pyston/blob/master/docs/EXCEPTION-SAFETY.md).  The most important ones are:
+- exceptions must be thrown and caught by value
+- the only acceptable exception type is `ExcInfo`
+  - every catch block will catch every exception
+- rethrowing (a bare `throw;`) is not supported; throw the caught exception instead.
 
 ### Garbage Collector
 
@@ -102,14 +138,3 @@ With some rare exceptions, Box's should never be allocated anywhere but the GC h
 ### Threading
 
 Pyston uses a global interpreter lock (or "GIL"), similar to CPython.  We [experimented with a GIL-free mode](http://blog.kevmod.com/2014/06/results-of-gil-experiments-in-pyston/), but my (kmod) impression is that this is not solvable given current Python semantics and programs (strong atomicity and memory ordering guarantees).
-
-# Style guide
-
-Whitespace is automatically handled + enforced with clang-format.  Run `make check_format` to see if your code passes our formatting rules, and `make format` to automatically reformat the codebase with our rules.
-
-#### Naming
-
-- variable names are `snake_case`
-- functions are `camelCase`
-  - the exception are [capi-style functions](#exception-handling), which should be `snake_case` to match CPython
-- types should be `TitleCase`
