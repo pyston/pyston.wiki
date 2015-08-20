@@ -19,3 +19,11 @@
 1. **Do you support NumPy?**
 
     We have some [preliminary support](https://github.com/dropbox/pyston/pull/738) but it's not something we use internally so we haven't put much work into it.
+
+1. **How compatible is Pyston with existing Python code?**
+
+    We have a couple major compatibility breaks with standard CPython semantics:
+    - Our GC provides different guarantees than CPython's refcounting.  See [PyPy's documentation](http://pypy.readthedocs.org/en/latest/cpython_differences.html#differences-related-to-garbage-collection-strategies) for some more details.  Additionally, since we currently conservatively scan stacks, it is possible for a small number of objects to remain alive indefinitely even though they are inaccessible from Python code.
+    - Our extension module support is pretty good, but 1) requires a recompile of the extension source (which is also true for different versions of CPython), and 2) is not quite complete; we're missing a few of the more esoteric features.  We also have a couple extra restrictions due to our garbage collection scheme, usually requiring a couple extra annotations in your extension code.  Our plan is to be able to infer those automatically, but for now they are quite easy to add manually.
+    - Pyston does not use CPython's bytecode format at all.  This means that existing pyc files will not be usable, and code that directly inspects or manipulates bytecodes (such as the `dis` module) will not work.
+    - Pyston is still a work in progress so there are still libraries and features that are missing even if there is no theoretical reason why we can't have them.  We just don't have them yet.
