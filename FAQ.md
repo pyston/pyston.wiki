@@ -14,7 +14,7 @@
 
 1. **What's the threading situation?**
 
-    [We use a GIL](Development-Guide#threading)
+    [We use a GIL](Technical-Overview#threading)
 
 1. **Do you support NumPy?**
 
