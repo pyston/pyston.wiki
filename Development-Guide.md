@@ -56,6 +56,6 @@ We also have the ability to *deoptimize* (or "deopt") from the higher tiers to t
 
 # Runtime
 
-Pyston's runtime is based on the CPython runtime.  Most of the core object model behaviors have been reimplemented to support [[rewriting]], a number of the builtin types have been reimplemented (int, str, long).
+Pyston's runtime is based on the CPython runtime.  Most of the core object model behaviors have been reimplemented to support [rewriting](#rewriting), a number of the builtin types have been reimplemented (int, str, long).
 
 ### Rewriting
