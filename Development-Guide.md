@@ -64,6 +64,7 @@ There are a number of important differences from CPython's runtime though:
 - we support using [C++ exceptions](#exception-handling) to throw Python exceptions
 - we use a [Garbage Collector](#garbage-collector) instead of reference counting
 - our [argument passing](#argument-passing) convention is different
+- Pyston is written in [C++](#interaction-between-python-and-c++) (specifically, C++11)
 
 ### Rewriting
 
@@ -83,6 +84,14 @@ https://github.com/dropbox/pyston/blob/master/docs/UNWINDING.md
 ### Garbage Collector
 
 Pyston uses a *conservative garbage collector* instead of CPython's reference counting.  We use a conservative scanner to identify stack roots, and then precisely scan Python objects.  We support extension-defined objects using the conservative scanner as well, since they are defined using C-level `struct` definitions and we can't know which fields are GC pointers.  (Note: we plan on experimenting with a clang plugin that will detect GC references in the source code and then generating precise scanners for extension objects as well.)  We currently use a stop-the-work mark-and-sweep collector, which can be found in src/gc
+
+### Interaction between C++ and Python
+
+We use C++ classes to represent Python objects, with the base class being `Box`.  This is equivalent to CPython's PyObject* (and indeed we have some hackery to make the two interchangeable), but we can also subclass from Box to get other classes, such as BoxedInt.
+
+It's important to note though that the C++ inheritance tree has no effect on Python-level behavior.  In particular, virtual methods will not get called appropriately; instead, all dynamic information gets put on the Python class object (`Box::cls`).
+
+With some rare exceptions, Box's should never be allocated anywhere but the GC heap.  It's important to note that the GC does not know about C++, so it will *not* call the C++ destructors when objects get freed.  Instead, it will call the Python-level destructor (`cls->tp_dealloc`).  To do cleanup of C++ objects, we can assign a function to `tp_dealloc` that destructs things manually.  If this destructor is "simple" enough, and most C++ destructors are -- we can set `is_safe_tp_dealloc` to get better performance.
 
 ### Threading
 
