@@ -13,3 +13,35 @@ We're also happy to suggest projects to those interested.
 ## Technical overview
 
 Pyston roughly breaks down into two main components: our JIT engine (which lives in src/codegen and src/analysis) and the associated runtime (from_cpython, src/runtime, and src/gc).
+
+### JIT engine
+
+#### Pipeline
+
+Our compilation pipeline looks roughly like this:
+
+```
+Python source -> Python AST -> Python CFG -> execution
+```
+
+(The "execution" step is talked about below.)
+
+The "CFG" uses a similar representation as the AST stage, but with many constructs deconstructed to lower-level ones.  In particular
+- Control-flow is explicitly represented as jumps between basic blocks
+- Every statement represents a single operation; nested expressions are broken apart and intermediate results are assigned to temporaries
+- Certain constructs are completely desugared, such as list/generator comprehensions or boolean expressions.
+
+It is similar to a bytecode system except that it reuses the AST data structures for convenience.  We would like at some point to migrate to an actual bytecode system, but for now it works well even if it's a bit messy.
+
+####
+
+We have three execution tiers at the moment:
+- An AST interpreter
+- A baseline JIT
+- An LLVM JIT
+
+The AST interpreter is what it sounds like, and takes the CFG and interprets it statement by statement.  It's pretty inefficient since the CFG data structures were designed for compilation, not for interpretation.  It lives in src/codegen/ast_interpreter.cpp.
+
+The baseline JIT (or "bjit") is closely tied to the interpreter: it works by taking a basic block at a time and emitting machine instructions corresponding to the work the interpreter did.  It also emits *patchpoints* for these operations, discussed later.  The implementation lives in src/codegen/baseline_jit.cpp, but is also tightly integrated with the ast interpreter.
+
+The LLVM JIT is the highest tier and provides the best performance, but incurs the cost of running the LLVM compiler.  Its main advantage is that it is able to use the type information collected by the lower tiers, and speculate on the types of various expressions.  It also has a couple other features that in theory could be ported to the baseline jit, but for the moment lead to it being faster.
