@@ -1,3 +1,1 @@
-Welcome to the pyston wiki!
-
-[Development guide](https://github.com/dropbox/pyston/wiki/Development-Guide)
+Welcome to the pyston wiki!  See the sidebar for the available pages ----->
