@@ -132,3 +132,20 @@ With some rare exceptions, Box's should never be allocated anywhere but the GC h
 ### Threading
 
 Pyston uses a global interpreter lock (or "GIL"), similar to CPython.  We [experimented with a GIL-free mode](http://blog.kevmod.com/2014/06/results-of-gil-experiments-in-pyston/), but my (kmod) impression is that this is not solvable given current Python semantics and programs (strong atomicity and memory ordering guarantees).
+
+### Argument passing
+
+Pyston uses an optimized argument-passing strategy (calling convention) from CPython.  CPython's convention is to box up all arguments into a tuple (and keywords into a dict) and pass that to the called function.  This can be quite inefficient in simple cases, when the argument could have been passed directly.
+
+Pyston's calling convention is to pass three arguments in registers, and then the rest of the arguments in an array which is passed as a fourth register.  This means that for the common function call cases, we can directly lower the function call to the corresponding C-style function call.  By not boxing the arguments into a tuple and passing them all through, this saves enough information for the JIT to know where the arguments are and to avoid allocation in most cases.
+
+When declaring a new Python function in C++, be careful that while the first three arguments will get passed as normal C arguments, the rest will be passed as a single arg array.  So your function signature will look something like
+```C++
+Box* myNewFunction(Box* arg1, Box* arg2, Box* arg3, Box** _args) {
+    arg4 = _args[0];
+    arg5 = _args[1];
+    // do stuff
+}
+```
+
+This only applies to functions that are used as the implementation of Python functions and so will be called by the runtime directly.  Functions that are only called from other C++ code are free to use whatever other calling convention makes sense.
