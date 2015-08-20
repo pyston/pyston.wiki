@@ -142,8 +142,8 @@ Pyston's calling convention is to pass three arguments in registers, and then th
 When declaring a new Python function in C++, be careful that while the first three arguments will get passed as normal C arguments, the rest will be passed as a single arg array.  So your function signature will look something like
 ```C++
 Box* myNewFunction(Box* arg1, Box* arg2, Box* arg3, Box** _args) {
-    arg4 = _args[0];
-    arg5 = _args[1];
+    Box* arg4 = _args[0];
+    Box* arg5 = _args[1];
     // do stuff
 }
 ```
