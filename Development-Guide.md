@@ -20,5 +20,5 @@ Whitespace is automatically handled + enforced with clang-format.  Run `make che
 
 - variable names are `snake_case`
 - functions are `camelCase`
-  - the exception are [capi-style functions](#exception-handling), which should be `snake_case` to match CPython
+  - the exception are [capi-style functions](Technical-Overview#exception-handling), which should be `snake_case` to match CPython
 - types should be `TitleCase`
