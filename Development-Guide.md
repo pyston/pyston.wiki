@@ -102,3 +102,14 @@ With some rare exceptions, Box's should never be allocated anywhere but the GC h
 ### Threading
 
 Pyston uses a global interpreter lock (or "GIL"), similar to CPython.  We [experimented with a GIL-free mode](http://blog.kevmod.com/2014/06/results-of-gil-experiments-in-pyston/), but my (kmod) impression is that this is not solvable given current Python semantics and programs (strong atomicity and memory ordering guarantees).
+
+# Style guide
+
+Whitespace is automatically handled + enforced with clang-format.  Run `make check_format` to see if your code passes our formatting rules, and `make format` to automatically reformat the codebase with our rules.
+
+#### Naming
+
+- variable names are `snake_case`
+- functions are `camelCase`
+  - the exception are [capi-style functions](#exception-handling), which should be `snake_case` to match CPython
+- types should be `TitleCase`
