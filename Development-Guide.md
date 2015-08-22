@@ -42,3 +42,5 @@ There are a few main states that a PR can be in:
 Only users with commit access are allowed to changes tags on pull requests, so if you think the state is incorrect please leave a comment on the pull request.  Otherwise, the understanding is that PRs in "wip" or "changes requested" state are waiting on some action from the author, and PRs in the "pending review" state are waiting for a/the reviewer.
 
 PRs start off without any tags, and is mostly similar to a state of "pending review".  (It would be nice to have a bot to automatically classify new PRs as pending review.)  For short-lived PRs, there can often be just a single interaction of just a merge and we won't even bother adding tags.
+
+Note: if you are a new contributor, you will need to sign the [Dropbox CLA](https://opensource.dropbox.com/cla/)
