@@ -32,11 +32,11 @@ Our workflow resembles what Github [describes here](https://guides.github.com/in
 - [Travis-CI](https://travis-ci.org/dropbox/pyston) will automatically run the tests and report the results back on the PR.
 
 There are a few main states that a PR can be in:
-- "wip" is for PRs that for some reason (typically that they have not yet passed the tests) are not ready to review
-- [pending review](https://github.com/dropbox/pyston/labels/pending%20review) https://github.com/dropbox/pyston/labels/pending%20review is that it looks like everything is good with the PR (tests pass), and the next step is review + potentially merge.  Once it reaches this stage please try to hold off on adding new features to the PR; it's pretty easy to create new ones instead.
+- "wip" is for PRs that are still being worked on by the author and for some reason (typically that they have not yet passed the tests) are not ready to review.
+- "pending review" is when the next step is for a reviewer to review + potentially merge the PR.  Once it reaches this stage please try to hold off on adding new features to the PR; thankfully it's pretty easy to create new ones instead.
 - "changes requested" is what it sounds like.
 - and finally, merged!
 
-Only users with commit access are allowed to changes tags on pull requests, so if you think the state is incorrect please leave a comment on the pull request.  Otherwise, the understanding is that PRs in "wip" or "changes requested" state are waiting on some action from the author, and PRs in the "changes requested" state are waiting for a/the reviewer.
+Only users with commit access are allowed to changes tags on pull requests, so if you think the state is incorrect please leave a comment on the pull request.  Otherwise, the understanding is that PRs in "wip" or "changes requested" state are waiting on some action from the author, and PRs in the "pending review" state are waiting for a/the reviewer.
 
-For short-lived PRs, we don't usually go to the effort of adding/removing these tags.  Instead there's a much simpler lifecycle of "open" and then "merged".
+PRs start off without any tags, and is mostly similar to a state of "pending review".  (It would be nice to have a bot to automatically classify new PRs as pending review.)  For short-lived PRs, there can often be just a single interaction of just a merge and we won't even bother adding tags.
