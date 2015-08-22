@@ -23,6 +23,8 @@ Whitespace is automatically handled + enforced with clang-format.  Run `make che
   - the exception are [capi-style functions](Technical-Overview#exception-handling), which should be `snake_case` to match CPython
 - types should be `TitleCase`
 
+While we haven't officially adopted it or anything, our code style seems to somewhat closely resemble the [Google C++ style guide](https://google-styleguide.googlecode.com/svn/trunk/cppguide.html).  We have lots of code copied from CPython, though, which usually retains its original styling.  As usual, when in doubt just try to copy the style of surrounding code.
+
 # Github workflow
 
 Our workflow resembles what Github [describes here](https://guides.github.com/introduction/flow/):
