@@ -76,6 +76,18 @@ The rewriting state is explicitly passed around between runtime functions, and a
 
 The rewriter is pretty powerful at this point, but still has a number of significant restrictions.  If you're interested in adding rewriting to anything, please ask in the gitter channel.
 
+##### Rewriter conventions
+
+We pass rewriter state around as a pointer to a RewriterArgs object.  We have different types that correspond to the different kinds of operations; for example, `getattrInternal` takes a GetattrRewriteArgs.  This object contains:
+- A pointer to the `Rewriter` object, the actual object that manages the rewrite as a whole.
+- Any arguments, passed as abstract `RewriterVar` objects.  In this case, there is just a single argument `obj`, but other rewrite args have more.  For example, SetattrRewriteArgs have `RewriterVar*`s for `obj` and `value`.
+- Some output parameters for signalling back to the caller: `bool out_success` should get set to true if the function was able to successfully rewrite itself.  If so, the `RewriteVar` output of the function should get put in `out_rtn`.
+- Some ancillary optimization-helping flags: a destination location, and some details about what guards can be eliminated.  I think these are mostly obsoleted by improvements in the rewriter itself (adding a separate pass for allowing simple register allocation; eliminating duplicate guards).
+
+One might notice that there is no value in the rewrite args corresponding to the attribute being looked up!  Any arguments that are not passed as part of rewrite args are assumed to be constant.  So for `getattrInternal`, the caller is responsible for making sure that the attribute argument will be fixed by the time the call to `getattrInternal` is reached.  [For source-level attribute lookups this is already guaranteed, and for getattr() calls the caller will guard on the attribute string before passing it off.]  Similarly, callers of call-like functions (that take CallRewriteArgs) need to ensure that the number of arguments being passed is constant.
+
+On the callee-side, functions will receive a RewriteArgs pointer and then can rewrite themselves as appropriate.  A NULL rewrite_args means that no rewrite is possible and the function will not be able to attempt one.  When the rewrite is successful, the function should fill in `rewrite_args->out_rtn` and set `rewrite_args->out_success` to true.  If the rewrite failed for some reason (typically, by hitting a case we don't support yet), our convention is to set `rewrite_args` to NULL, which in effect aborts the rewrite: out_success will not have gotten set to true, so the caller will not set their out_success to true, all the way up to the top level.
+
 ### Exception Handling
 
 Pyston's exception handling is currently under active development, and so is in flux and a bit messy at the moment.  This is because we support two mechanisms for implementing Python exceptions:
