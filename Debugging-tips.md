@@ -20,3 +20,8 @@ To see the value of something in a macro, you can try `static int _foo[VALUE - M
 
 Segfaults have error code `-11`.
 
+## My destructor is not being called.
+
+First of all, is the class of the object in question a subclass or a parent class? If so, are the destructors `virtual`?
+
+Otherwise, it may be that the object was stack-allocated inside a generator stack. Destructors in generator stacks might not be called, because the stack won't necessary finish executing - the generator could end up garbage-collected and all of the stack `munmap`ed (see `generator.cpp`).
