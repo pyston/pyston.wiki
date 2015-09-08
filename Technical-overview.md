@@ -64,7 +64,7 @@ There are a number of important differences from CPython's runtime though:
 - we support using [C++ exceptions](#exception-handling) to throw Python exceptions
 - we use a [Garbage Collector](#garbage-collector) instead of reference counting
 - our [argument passing](#argument-passing) convention is different
-- Pyston is written in [C++](#interaction-between-python-and-c++) (specifically, C++11)
+- Pyston is written in [C++](#interaction-between-c-and-python) (specifically, C++11)
 
 ### Rewriting
 
