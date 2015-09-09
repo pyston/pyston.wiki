@@ -44,3 +44,10 @@ Only users with commit access are allowed to changes tags on pull requests, so i
 PRs start off without any tags, and is mostly similar to a state of "pending review".  (It would be nice to have a bot to automatically classify new PRs as pending review.)  For short-lived PRs, there can often be just a single interaction of just a merge and we won't even bother adding tags.
 
 Note: if you are a new contributor, you will need to sign the [Dropbox CLA](https://opensource.dropbox.com/cla/)
+
+# Useful classes to know about
+
+- `Box`: this is our C++ base type for all Python data types, ie Python objects are represented as a `Box*` in C++ code.  This is analogous to CPython's `PyObject` (and in fact we've made them interchangeable).
+- `BoxedInt`, `BoxedTuple`, etc: these are specific C++ types that represent certain Python types.  Our naming convention is (for better or worse) to name these kinds of classes `BoxedFoo`.  They should all inherit from `Box` in some way.  These are nicer than CPython's `PyIntObject` since they use C++ inheritance, so we don't need any casting from BoxedInt to Box.
+- `BoxedFunction`: this is the C++ type that corresponds to Python function objects.  There can be multiple function objects for any source-level function definition (`def foo():`); we will create a new BoxedFunction each time we evaluate a function definition.  The different BoxedFunctions can have different closures and default-argument values, and (rarely) even different scopes attached.
+- `CLFunction`: this corresponds 1:1 to a source-level function definition.  ie we will create a single one of these per `def` block.  Each time we execute the def statement, we will create a new BoxedFunction from the CLFunction.  We can also create `CLFunction` objects from C/C++ functions in our runtime, via `boxRTFunction`.
