@@ -1,3 +1,5 @@
+#### (See also: https://github.com/dropbox/pyston/blob/master/docs/TIPS.md)
+
 ## Values in GDB optimized out
 
 Sometimes, a crash only happens in release mode. These are more difficult to debug because a lot of local variables and function arguments show up as `<optimized out>` in GDB. There are a few ways to deal with that:
