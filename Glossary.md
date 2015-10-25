@@ -20,6 +20,7 @@
 | -------------- | -------------------------|
 | Ambiguous      | See "Conservative
 | Arena          | Continuous segment of the heap. The heap is segmented for optimization purposes. SmallArena, LargeArena and HugeArena contain objects of different sizes and have different allocation methods.
+| Baseline JIT | Assembly that Pyston generates. This is the first optimization tier - it compiles Python code very quickly, but the compilation is very basic and has little optimizations (unlike LLVM which is fast to execute but slow to compile).
 | Calling Convention | Common concept in compiler implementation. It is a contract between the caller and callee (of a function) that defines how information (e.g. arguments) is structured when passed. See https://en.wikipedia.org/wiki/Calling_convention
 | Call Site |
 | Conservative   | In the context of garbage collection, when we aren't sure whether a value represent a valid pointer or an integer whose bit representation is the same as a valid pointer.
