@@ -58,9 +58,13 @@ This is valid Python code. Multiple calls to this function will return different
 Finalizers can contain arbitrary code and can be called at arbitrary points in the program. There are a lot of edge cases that needed to be considered during their implementation and could show up again.
 
 1) What happens if a finalizer allocates a lot of memory and triggers a garbage collection?
+
 2) What happens if a finalizer runs indefinitely?
+
 3) What happens if a large number of objects get finalized at once, creating a pause in program execution?
+
 4) What happens if the finalizer gets called from a optimized function, breaking some invariants?
+
 etc.
 
 See http://ericlippert.com/2015/05/18/when-everything-you-know-is-wrong-part-one/ http://ericlippert.com/2015/05/21/when-everything-you-know-is-wrong-part-two/
