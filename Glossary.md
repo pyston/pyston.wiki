@@ -5,8 +5,10 @@
 | AST | Abstract Syntax Tree | Standard concept in compiler technology: https://en.wikipedia.org/wiki/Abstract_syntax_tree
 | CFG | Context-Free Grammar | Standard concept in compiler technology. Defines whether a string of tokens is grammatically valid code. In our codebase, the acronym CFG typically is not used for this meaning.
 | CFG | Control Flow Graph | Common concept in compiler technology (SSA): https://en.wikipedia.org/wiki/Control_flow_graph
+| EH |
 | HC | Hidden Class | Useful optimization technique in JIT compilers. The hidden class of a class represents the "structure" of a class (i.e. layout of the attributes). Distinct classes can have the same hidden class, allowing for an optimization to be done over the hidden class instead of separately for each class. See below for example.
 | IC | Inline Cache | Useful optimization technique in JIT compilers: https://en.wikipedia.org/wiki/Inline_caching
+| MRO | Method Resolution Order | When an method is called on an object and implementations of the method exist in multiple places within a certain inheritance structure, the MRO defines which implementation to call first.
 | OSR | On Stack Replacement | Change the implementation of a function while the function is running. This usually requires more than just changing the instructions. For example, the two different implementations may expect local variables to at different locations on the stack or in different registers. OSR logic needs to do the work of copying these values.
 | SSA | Single Static Assignment | Useful technique in compiler technology that we use: https://en.wikipedia.org/wiki/Static_single_assignment_form
 
@@ -15,11 +17,15 @@
 | Term           | Usage                    |
 | -------------- | -------------------------|
 | Ambiguous      | See "Conservative
+| Arena          | Continuous segment of the heap. The heap is segmented for optimization purposes. SmallArena, LargeArena and HugeArena contain objects of different sizes and have different allocation methods.
 | Conservative   | In the context of garbage collection, when we aren't sure whether a value represent a valid pointer or an integer whose bit representation is the same as a valid pointer.
 | Descriptor     | 
 | Finalizer      | Method that gets called when an object is garbage collected. Source of a lot of tricky edge cases (see below). https://en.wikipedia.org/wiki/Finalizer
 | Internal Pointer | When a pointer to the inside of an object (e.g. a pointer to the 3rd element of an array). Internal pointers can exist and (should) keep an object alive even when there are no pointers to (the beginning of) that object. This is an edge case that must be considered in garbage collection.
 | Interning | Optimization technique where unique values of some strings and integers are represented only once in memory: https://en.wikipedia.org/wiki/String_interning
+| MMap | Operating system level technique we use to implement our custom memory allocation.
+| Patch Point | Concept from LLVM - see http://llvm.org/docs/StackMaps.html
+| Stack Map | Concept from LLVM - see http://llvm.org/docs/StackMaps.html
 | `tp_` slots | This comes from CPython. They implement classes with a structure with fields that start with the prefix `tp_` and hold things like function pointers. See https://docs.python.org/2/c-api/typeobj.html
 
 # Misc
