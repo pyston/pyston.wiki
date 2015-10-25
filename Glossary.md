@@ -27,6 +27,7 @@
 | Patch Point | Concept from LLVM - see http://llvm.org/docs/StackMaps.html
 | Stack Map | Concept from LLVM - see http://llvm.org/docs/StackMaps.html
 | `tp_` slots | This comes from CPython. They implement classes with a structure with fields that start with the prefix `tp_` and hold things like function pointers. See https://docs.python.org/2/c-api/typeobj.html
+| Unwinding | Used in the context of "stack unwinding", which refers to traversing the stack when an exception is thrown.
 
 # Misc
 
