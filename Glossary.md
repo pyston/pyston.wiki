@@ -1,0 +1,3 @@
+| Acronym        | Stands for...           | Context |
+| -------------- |:-----------------------:| :-------|
+| OSR | On Stack Replacement | Change the implementation of a function while the function is running. This usually requires more than just changing the instructions. For example, the two different implementations may expect local variables to at different locations on the stack or in different registers. OSR logic needs to do the work of copying these values.
