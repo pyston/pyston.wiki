@@ -26,6 +26,7 @@
 | CPython | The default Python implementation. An interpreter implemented in C. CPython has a C API which allows the creation of modules written in C and used from CPython code. Pyston attempts to support that API.
 | Descriptor     | 
 | Finalizer      | Method that gets called when an object is garbage collected. Source of a lot of tricky edge cases (see below). https://en.wikipedia.org/wiki/Finalizer
+| Ellipsis | An obscure Python constant using for list slicing: https://docs.python.org/3/library/constants.html
 | Guard | Essentially an conditional statement placed at the start of compiled, optimized code, which ensures that certain conditions that the optimized code depends on to work are satisfied. These are used in most JITs: https://en.wikipedia.org/wiki/Tracing_just-in-time_compilation
 | Internal Pointer | When a pointer to the inside of an object (e.g. a pointer to the 3rd element of an array). Internal pointers can exist and (should) keep an object alive even when there are no pointers to (the beginning of) that object. This is an edge case that must be considered in garbage collection.
 | Interning | Optimization technique where unique values of some strings and integers are represented only once in memory: https://en.wikipedia.org/wiki/String_interning
