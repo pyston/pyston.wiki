@@ -16,7 +16,11 @@
 | -------------- | -------------------------|
 | Ambiguous      | See "Conservative
 | Conservative   | In the context of garbage collection, when we aren't sure whether a value represent a valid pointer or an integer whose bit representation is the same as a valid pointer.
+| Descriptor     | 
+| Finalizer      | Method that gets called when an object is garbage collected. Source of a lot of tricky edge cases (see below). https://en.wikipedia.org/wiki/Finalizer
 | Internal Pointer | When a pointer to the inside of an object (e.g. a pointer to the 3rd element of an array). Internal pointers can exist and (should) keep an object alive even when there are no pointers to (the beginning of) that object. This is an edge case that must be considered in garbage collection.
+| Interning | Optimization technique where unique values of some strings and integers are represented only once in memory: https://en.wikipedia.org/wiki/String_interning
+| `tp_` slots | This comes from CPython. They implement classes with a structure with fields that start with the prefix `tp_` and hold things like function pointers. See https://docs.python.org/2/c-api/typeobj.html
 
 # Misc
 
@@ -32,3 +36,15 @@ def create_class():
 ```
 
 This is valid Python code. Multiple calls to this function will return different classes, but they really have the same structure.
+
+## Finalizer edge cases
+
+Finalizers can contain arbitrary code and can be called at arbitrary points in the program. There are a lot of edge cases that needed to be considered during their implementation and could show up again.
+
+1) What happens if a finalizer allocates a lot of memory and triggers a garbage collection?
+2) What happens if a finalizer runs indefinitely?
+3) What happens if a large number of objects get finalized at once, creating a pause in program execution?
+4) What happens if the finalizer gets called from a optimized function, breaking some invariants?
+etc.
+
+See http://ericlippert.com/2015/05/18/when-everything-you-know-is-wrong-part-one/ http://ericlippert.com/2015/05/21/when-everything-you-know-is-wrong-part-two/
