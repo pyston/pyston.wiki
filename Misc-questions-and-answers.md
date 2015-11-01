@@ -1,0 +1,5 @@
+This page is for miscellaneous questions that people have asked over time, with the hope that the answers might be useful to other people as well.  Sorry for the lack of organization.  Also, feel free to ask questions that you would like to have included on this page.
+
+- Why do we need to pick between a conservative GC or using refcounting?
+
+Python C extensions are written in raw C code, which makes memory management difficult.  The C extensions are written to a refcounted API, where the extension authors went through the trouble of annotating their code with appropriate incref/decref operations, so one approach is to use refcounting and use those annotations.  Another approach is to use a conservative garbage collector and make sure that we scan all of the extension's memory; this in theory will find all of the GC-managed pointers.  We could in theory try to analyze the C extension code to determine that certain fields will always hold GC pointers or not, but until then we either have to use refcounting like the extensions expect, or use something like a conservative GC that can deal with "uncooperative" programs.
