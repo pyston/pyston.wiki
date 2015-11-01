@@ -36,7 +36,7 @@ We have three execution tiers at the moment:
 - A baseline JIT
 - An LLVM JIT
 
-The AST interpreter is what it sounds like, and takes the CFG and interprets it statement by statement.  It's pretty inefficient since the CFG data structures were designed for compilation, not for interpretation.  It lives in src/codegen/ast_interpreter.cpp.
+The AST interpreter is what it sounds like, and takes the CFG and interprets it statement by statement.  It's pretty inefficient since the CFG data structures were designed for compilation, not for interpretation.  Specifically, while it is semantically similar to a bytecode system, performance-wise it is lacking things such as an efficient contiguous representation, or a register system based on integers rather than strings.  The interpreter lives in src/codegen/ast_interpreter.cpp.
 
 The baseline JIT (or "bjit") is closely tied to the interpreter: it works by taking a basic block at a time and emitting machine instructions corresponding to the work the interpreter did.  It also emits [patchpoints](#rewriting) for these operations.  The implementation lives in src/codegen/baseline_jit.cpp, but is also tightly integrated with the ast interpreter.
 
