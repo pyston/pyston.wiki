@@ -6,6 +6,10 @@
 
     We have number of goals that we think are not possible to meet on the PyPy platform: performance consistency and scalability, and first-class extension module support.  Extension support essentially forces the starting point to be the CPython codebase, and our ideas for performance don't seem compatible with their approach.
 
+1. **How is Pyston different from [Unladen Swallow](https://en.wikipedia.org/wiki/Unladen_Swallow)?
+
+    Pyston is similar to Unladen Swallow in some ways, in that it is a performance-oriented Python implementation that is closely based on CPython, and uses LLVM as part of its execution.  Beyond that, we use a number of different techniques such as our mini-tracing JIT.
+
 1. **Why only Ubuntu?**
 
     Because that's what we're familiar with and what Dropbox runs.  Our experience is that it's usually pretty easy to get Pyston up and running on other *nix-y platforms, but we're not usually familiar with the package managers and what not.
