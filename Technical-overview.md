@@ -42,6 +42,10 @@ The baseline JIT (or "bjit") is closely tied to the interpreter: it works by tak
 
 The LLVM JIT is the highest tier and provides the best performance, but incurs the cost of running the LLVM compiler.  Its main advantage is that it is able to use the type information collected by the lower tiers, and speculate on the types of various expressions.  It also has a couple other features that in theory could be ported to the baseline jit, but for the moment lead to it being faster.
 
+##### Tracing
+
+Our runtime contains a mini tracing JIT that we use to generate the fast paths for each bytecode.  See the [Rewriting](#rewriting) section for more detail.  We use this ability in both the baseline JIT and the LLVM JIT, but the technology is mostly orthogonal from the method JITs: we also use the tracing JIT directly from the runtime without the method JIT's involvement.  We're still actively evolving this part of the system and hope to come up with some better terminology and abstractions here.
+
 ### Tiering
 
 We have a couple ways of moving between the three different tiers.  The most common is that after a function has been executed enough times in one tier, it will switch to the next tier up.  The threshold is 25 executions for the interpreter->bjit, and 1000 executions for the bjit->llvm jit.
