@@ -27,7 +27,7 @@ The "CFG" uses a similar representation as the AST stage, but with many construc
 - Every statement represents a single operation; nested expressions are broken apart and intermediate results are assigned to temporaries
 - Certain constructs are completely desugared, such as list/generator comprehensions or boolean expressions.
 
-It is similar to a bytecode system except that it reuses the AST data structures for convenience.  We would like at some point to migrate to an actual bytecode system, but for now it works well even if it's a bit messy.
+It is similar to a bytecode system except that it reuses the AST data structures for convenience.  This has been convenient but means we miss out on some of the performance benefits of a real bytecode system (specifically, an efficient contiguous representation, or int-labeled registers instead of string-labeled), so we'd like to eventually migrate to a real bytecode system.
 
 ### Execution
 
@@ -36,7 +36,7 @@ We have three execution tiers at the moment:
 - A baseline JIT
 - An LLVM JIT
 
-The AST interpreter is what it sounds like, and takes the CFG and interprets it statement by statement.  It's pretty inefficient since the CFG data structures were designed for compilation, not for interpretation.  Specifically, while it is semantically similar to a bytecode system, performance-wise it is lacking things such as an efficient contiguous representation, or a register system based on integers rather than strings.  The interpreter lives in src/codegen/ast_interpreter.cpp.
+The AST interpreter is what it sounds like, and takes the CFG and interprets it statement by statement.  It's pretty inefficient since the CFG data structures were designed for compilation, not for interpretation.  The interpreter lives in src/codegen/ast_interpreter.cpp.
 
 The baseline JIT (or "bjit") is closely tied to the interpreter: it works by taking a basic block at a time and emitting machine instructions corresponding to the work the interpreter did.  It also emits [patchpoints](#rewriting) for these operations.  The implementation lives in src/codegen/baseline_jit.cpp, but is also tightly integrated with the ast interpreter.
 
