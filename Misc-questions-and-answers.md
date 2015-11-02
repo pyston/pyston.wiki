@@ -11,3 +11,7 @@ This page is for miscellaneous questions that people have asked over time, with 
 - What exactly gets traced?
 
   We currently trace the execution of each bytecode through the runtime.  We do this until we reach a function we don't know how to trace into (typically, a Python-level function either written in Python or C) or we have to abort the trace.  So we inline through the various C/C++ functions, but it's just for a single bytecode from a single Python function.
+
+- Why does our code do [thing X that doesn't make sense]?
+
+  Probably for no good reason :)  If you see something in the code that seems like it doesn't quite make sense, it's probably either some old code, or part of a system that we thought would go a different way, or something that we held off on cleaning up until we had a better idea of how it should look, etc.  Feel free to ask if you're curious, which also helps us know what we should get back to and clean up.
