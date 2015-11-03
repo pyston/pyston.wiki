@@ -10,7 +10,7 @@
 
     Pyston is similar to Unladen Swallow in some ways, in that it is a performance-oriented Python implementation that is closely based on CPython, and uses LLVM as part of its execution.  Beyond that, we use a number of different techniques such as our mini-tracing JIT.
 
-1. **Pyston was originally advertised as being a Method JIT, but now talks about using Tracing.  What gives?**
+1. **Pyston was originally advertised as being a "method JIT", but now talks about using tracing.  What gives?**
 
     Pyston uses concepts from both types of JITs, using both method-at-a-time compilation and tracing (which we sometimes call "rewriting") to achieve good performance.  They are somewhat orthogonal: both types of JITting can be used independently from each other, but we get the best performance when we use them together.
 
