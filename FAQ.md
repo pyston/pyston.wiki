@@ -6,9 +6,15 @@
 
     We have number of goals that we think are not possible to meet on the PyPy platform: performance consistency and scalability, and first-class extension module support.  Extension support essentially forces the starting point to be the CPython codebase, and our ideas for performance don't seem compatible with their approach.
 
-1. **How is Pyston different from [Unladen Swallow](https://en.wikipedia.org/wiki/Unladen_Swallow)?
+1. **How is Pyston different from [Unladen Swallow](https://en.wikipedia.org/wiki/Unladen_Swallow)?**
 
     Pyston is similar to Unladen Swallow in some ways, in that it is a performance-oriented Python implementation that is closely based on CPython, and uses LLVM as part of its execution.  Beyond that, we use a number of different techniques such as our mini-tracing JIT.
+
+1. **Pyston was originally advertised as being a Method JIT, but now talks about using Tracing.  What gives?**
+
+    Pyston uses concepts from both types of JITs, using both method-at-a-time compilation and tracing (which we sometimes call "rewriting") to achieve good performance.  They are somewhat orthogonal: both types of JITting can be used independently from each other, but we get the best performance when we use them together.
+
+    We've found that the method-JIT portion (the LLVM JIT tier) has good "broad" knowledge and can relate the operations of different bytecodes to each other.  The tracing JIT is how we get good "deep" knowledge on how to most efficiently execute a single bytecode.  We hope to integrate these together and have the tracing JIT pass off its per-bytecode knowledge to the method-JIT which will apply whole-function optimizations.
 
 1. **Why only Ubuntu?**
 
