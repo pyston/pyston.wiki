@@ -7,6 +7,7 @@ This list was last updated on Nov. 11, 2015, and will probably be hopelessly out
 * Support inlining python functions [*hard*]
 * Stack alloc python objects when possible [*hard* in general, maybe some easy cases]
 * Eliminate intermediate tuple allocations in expressions like `(1, 2) + (3, 4)` [*easy*]
+  * Also, do the same for intermediate string allocations.  I think this shows up when adding more than 2 strings together.
 * Investigate using a faster regex library than CPython's builtin one [*medium*]
   * CPython's regex library is pretty slow; PCRE is a strong candidate but the tricky part will be seeing how close to 100% compatible it can get
 * Improve performance of dicts with only string keys [*medium*]
