@@ -14,7 +14,7 @@ This list was last updated on Nov. 11, 2015, and will probably be hopelessly out
   * We have a few ways that C extensions can opt into new, faster APIs.  (These APIs are supportable in CPython but will only be faster in Pyston.)  Some of them can be done quite mechanically, and might be amenable to some sort of automatic translation.
 * Switch from LLVM patchpoints to LLVM safepoints [*easy*]
   * The overall change should be pretty small, but will require updating our version of LLVM to a newer one that supports safepoints.  This could be a pretty interesting way to gain LLVM experience.
-* Identify + pre-create constant tuples [*easy*]
+* (claimed) Identify + pre-create constant tuples [*easy*]
   * Lots of code has tuple constants like `a = (1, 2)`, which we will re-create each time we hit that line.
 * Asynchronous LLVM compilation [*medium*]
   * Our object cache reduces this expense a lot, but for our larger benchmarks we still spend around 5% doing LLVM compilation (20% with the cache disabled).
