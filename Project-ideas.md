@@ -1,0 +1,36 @@
+This list was last updated on Nov. 11, 2015, and will probably be hopelessly out of date within a few months.
+
+Performance projects:
+* Integrate LLVM + our tracing JIT, by converting the traces to LLVM IR and have LLVM optimize them together [*hard*]
+* Use a more efficient bytecode representation, possibly even the CPython one [*hard*]
+* Support inlining python functions [*hard*]
+* Stack alloc python objects when possible [*hard* in general, maybe some easy cases]
+* Eliminate intermediate tuple allocations in expressions like `(1, 2) + (3, 4)` [*easy*]
+* Investigate using a faster regex library than CPython's builtin one [*medium*]
+  * CPython's regex library is pretty slow; PCRE is a strong candidate but the tricky part will be seeing how close to 100% compatible it can get
+* Improve performance of dicts with only string keys [*medium*]
+  * We already have a fast implementation that we use for attribute dicts, but it's represented as a different Python type.  So the project could be to take that implementation, make it a dict "storage strategy", and then make attribute dicts real dicts again.
+* Clang plugin to speed up C extensions [*medium*]
+  * We have a few ways that C extensions can opt into new, faster APIs.  (These APIs are supportable in CPython but will only be faster in Pyston.)  Some of them can be done quite mechanically, and might be amenable to some sort of automatic translation.
+* Switch from LLVM patchpoints to LLVM safepoints [*easy*]
+  * The overall change should be pretty small, but will require updating our version of LLVM to a newer one that supports safepoints.  This could be a pretty interesting way to gain LLVM experience.
+
+Features:
+* Better profiling support [*medium*]
+  * Maybe something Pyston-specific
+  * And/or support the standard Python profiling hooks, to support cProfile
+* OSX support [*very hard*]
+  * I think this is easier now, but we have lost multiple contributors who have taken this on and gotten burnt out!
+* Numpy support [*medium*?]
+  * We have some fledgling numpy support.  Right now it's getting blocked on some fairly straightforward issues, but we have no idea what other issues will get turned up.
+* Pygame support [*easy*?]
+  * No idea, but adding new libraries is typically straightforward at this point if they don't do anything too crazy.
+* Your-favorite-library support [*easy*?]
+
+Projects that aren't as fleshed out:
+* find a better way to implement our frame introspection which does not disable so many llvm optimizations 
+* generate better code inside the baseline JIT / maybe try out tracing JIT
+* Assuming we move to refcounts:
+  * Refcount linter
+  * Identify unnecessary refcount operations
+* Unicode handling optimizations
