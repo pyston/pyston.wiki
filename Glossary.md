@@ -36,6 +36,7 @@
 | Phi (node) | See SSA
 | Slow Path | Slowest (and default) way of executing code in Pyston, in the absence of other optimizations. It is essentially interpreting the code, like CPython. We often "fall back" to the slow path when we fail to execute optimized code (e.g. when the assumption that the optimized code makes are not satisfied).
 | Stack Map | Concept from LLVM - see http://llvm.org/docs/StackMaps.html
+| super | Concept in Python, a way to access methods in the parent class (*super*class).  Requires support from the runtime.
 | `tp_` slots | This comes from CPython. They implement classes with a structure with fields that start with the prefix `tp_` and hold things like function pointers. See https://docs.python.org/2/c-api/typeobj.html
 | Unwinding | Used in the context of "stack unwinding", which refers to traversing the stack when an exception is thrown.
 
