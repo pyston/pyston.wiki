@@ -26,6 +26,7 @@ This list was last updated on Nov. 11, 2015, and will probably be hopelessly out
 * Pygame support [*easy*?]
   * No idea, but adding new libraries is typically straightforward at this point if they don't do anything too crazy.
 * Your-favorite-library support [*easy*?]
+* Support more of the inspect module [*medium*?]
 
 ### Projects that aren't as fleshed out:
 * find a better way to implement our frame introspection which does not disable so many llvm optimizations 
