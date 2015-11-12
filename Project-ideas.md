@@ -19,7 +19,9 @@ This list was last updated on Nov. 11, 2015, and will probably be hopelessly out
 * Asynchronous LLVM compilation [*medium*]
   * Our object cache reduces this expense a lot, but for our larger benchmarks we still spend around 5% doing LLVM compilation (20% with the cache disabled).
 * Don't box the result of `in` and `not in` expressions [*easy*]
-  * Boxing here just means converting a C `true`/`false` to a Python `True`/`False`, but usually the next thing that happens is converting back to a C `true`/`false`.  This should be easy to avoid, but is only tough because we included `in`/`not in` behavior with the rest of the comparisons when really they are quite different.
+  * Boxing here just means converting a C `true`/`false` to a Python `True`/`False` so it's not that expensive, but usually the next thing that happens is converting back to a C `true`/`false`.  This should be easy to avoid, but is only tough because we included `in`/`not in` behavior with the rest of the comparisons when really they are quite different.
+* Statically-allocate builtin constants (None, True, False, int, etc)? [*easy*]
+  * They get referenced all the time, so maybe having them be compile-time constants would make that faster.
 
 ### Features:
 * Better profiling support [*medium*]
