@@ -1,6 +1,6 @@
 This list was last updated on Nov. 11, 2015, and will probably be hopelessly out of date within a few months.
 
-Performance projects:
+### Performance projects:
 * Integrate LLVM + our tracing JIT, by converting the traces to LLVM IR and have LLVM optimize them together [*hard*]
 * Use a more efficient bytecode representation, possibly even the CPython one [*hard*]
 * Support inlining python functions [*hard*]
@@ -15,7 +15,7 @@ Performance projects:
 * Switch from LLVM patchpoints to LLVM safepoints [*easy*]
   * The overall change should be pretty small, but will require updating our version of LLVM to a newer one that supports safepoints.  This could be a pretty interesting way to gain LLVM experience.
 
-Features:
+### Features:
 * Better profiling support [*medium*]
   * Maybe something Pyston-specific
   * And/or support the standard Python profiling hooks, to support cProfile
@@ -27,7 +27,7 @@ Features:
   * No idea, but adding new libraries is typically straightforward at this point if they don't do anything too crazy.
 * Your-favorite-library support [*easy*?]
 
-Projects that aren't as fleshed out:
+### Projects that aren't as fleshed out:
 * find a better way to implement our frame introspection which does not disable so many llvm optimizations 
 * generate better code inside the baseline JIT / maybe try out tracing JIT
 * Assuming we move to refcounts:
