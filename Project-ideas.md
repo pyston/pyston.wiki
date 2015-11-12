@@ -1,7 +1,8 @@
 This list was last updated on Nov. 11, 2015, and will probably be hopelessly out of date within a few months.  If you're interested in any of these, please feel free to check with us on our [Gitter channel](https://gitter.im/dropbox/pyston)!
 
 ### Performance projects:
-* Integrate LLVM + our tracing JIT, by converting the traces to LLVM IR and have LLVM optimize them together [*hard*]
+* Speculate that int operations tend to not overflow [*medium*]
+  * We have the ability to operate on unboxed ints, but most operations have the ability to overflow and we're not speculating that they don't.  (That's probably a safe speculation in general, and I think we have type profiling for this as well.)  This should speed up int-heavy code a lot.
 * Use a more efficient bytecode representation, possibly even the CPython one [*hard*]
 * Support inlining python functions [*hard*]
 * Stack alloc python objects when possible [*hard* in general, maybe some easy cases]
