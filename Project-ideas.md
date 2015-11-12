@@ -28,7 +28,7 @@ This list was last updated on Nov. 11, 2015, and will probably be hopelessly out
   * Maybe something Pyston-specific
   * And/or support the standard Python profiling hooks, to support cProfile
 * OSX support [*very hard*]
-  * I think this is easier now, but we have lost multiple contributors who have taken this on and gotten burnt out!
+  * I think this is easier now, but will probably still be a bit soul-crushing.
 * Numpy support [*medium*?]
   * We have some fledgling numpy support.  Right now it's getting blocked on some fairly straightforward issues, but we have no idea what other issues will get turned up.
 * Pygame support [*easy*?]
