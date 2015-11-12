@@ -1,4 +1,4 @@
-This list was last updated on Nov. 11, 2015, and will probably be hopelessly out of date within a few months.
+This list was last updated on Nov. 11, 2015, and will probably be hopelessly out of date within a few months.  If you're interested in any of these, please feel free to check with us on our [Gitter channel](https://gitter.im/dropbox/pyston)!
 
 ### Performance projects:
 * Integrate LLVM + our tracing JIT, by converting the traces to LLVM IR and have LLVM optimize them together [*hard*]
@@ -14,6 +14,12 @@ This list was last updated on Nov. 11, 2015, and will probably be hopelessly out
   * We have a few ways that C extensions can opt into new, faster APIs.  (These APIs are supportable in CPython but will only be faster in Pyston.)  Some of them can be done quite mechanically, and might be amenable to some sort of automatic translation.
 * Switch from LLVM patchpoints to LLVM safepoints [*easy*]
   * The overall change should be pretty small, but will require updating our version of LLVM to a newer one that supports safepoints.  This could be a pretty interesting way to gain LLVM experience.
+* Identify + pre-create constant tuples [*easy*]
+  * Lots of code has tuple constants like `a = (1, 2)`, which we will re-create each time we hit that line.
+* Asynchronous LLVM compilation [*medium*]
+  * Our object cache reduces this expense a lot, but for our larger benchmarks we still spend around 5% doing LLVM compilation (20% with the cache disabled).
+* Don't box the result of `in` and `not in` expressions [*easy*]
+  * Boxing here just means converting a C `true`/`false` to a Python `True`/`False`, but usually the next thing that happens is converting back to a C `true`/`false`.  This should be easy to avoid, but is only tough because we included `in`/`not in` behavior with the rest of the comparisons when really they are quite different.
 
 ### Features:
 * Better profiling support [*medium*]
@@ -27,6 +33,7 @@ This list was last updated on Nov. 11, 2015, and will probably be hopelessly out
   * No idea, but adding new libraries is typically straightforward at this point if they don't do anything too crazy.
 * Your-favorite-library support [*easy*?]
 * Support more of the inspect module [*medium*?]
+* Support the sys.settrace debugging hook [*medium*]
 
 ### Projects that aren't as fleshed out:
 * find a better way to implement our frame introspection which does not disable so many llvm optimizations 
