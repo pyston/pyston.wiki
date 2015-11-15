@@ -35,6 +35,8 @@
 | Patch Point | Concept from LLVM - see http://llvm.org/docs/StackMaps.html
 | Phi (node) | See SSA
 | Scratch space | This is memory that gets used by the rewriter.  The rewriter operates under fairly strict constraints, and is not allowed to allocate itself any new stack space.  Instead, the containing function will allocate stack space and hand it off for the rewriter to use, and this extra memory is called scratch space.
+
+There are also some other one-off cases where we need a small amount of stack memory (fore example, the result of tuple-unpacking), and we will reuse this "scratch space" for that as well.
 | Slow Path | Slowest (and default) way of executing code in Pyston, in the absence of other optimizations. It is essentially interpreting the code, like CPython. We often "fall back" to the slow path when we fail to execute optimized code (e.g. when the assumption that the optimized code makes are not satisfied).
 | Stack Map | Concept from LLVM - see http://llvm.org/docs/StackMaps.html
 | super | Concept in Python, a way to access methods in the parent class (*super*class).  Requires support from the runtime.
