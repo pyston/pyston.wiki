@@ -6,7 +6,7 @@
 - [Runtime](#runtime)
   - [Rewriting](#rewriting)
   - [Exception handling](#exception-handling)
-  - [Garbage collection](#garbage-collector)
+  - [Reference counting](#reference-counting)
   - [C++ and Python](#interaction-between-c-and-python)
   - [Threading](#threading)
 
@@ -133,9 +133,13 @@ For improved performance, Pyston contains a [custom C++ unwinder](https://github
   - every catch block will catch every exception
 - rethrowing (a bare `throw;`) is not supported; throw the caught exception instead.
 
-### Garbage Collector
+### Reference Counting
 
-Pyston uses a *conservative garbage collector* instead of CPython's reference counting.  We use a conservative scanner to identify stack roots, and then precisely scan Python objects.  We support extension-defined objects using the conservative scanner as well, since they are defined using C-level `struct` definitions and we can't know which fields are GC pointers.  (Note: we plan on experimenting with a clang plugin that will detect GC references in the source code and then generating precise scanners for extension objects as well.)  We currently use a stop-the-world mark-and-sweep collector, which can be found in src/gc
+Pyston uses the same reference counting scheme that CPython uses.  Our runtime contains the same Py_INCREF/Py_DECREF operations that CPython does, though we have some C++ helpers to avoid CPython's use of `goto` statements.
+
+Our JIT tiers (LLVM jit, rewriter) use automatic refcounting, and will automagically insert incref/decref operations as necessary.
+
+We used to use a conservative garbage collector, but removed it in the 0.5 release.
 
 ### Interaction between C++ and Python
 
