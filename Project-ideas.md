@@ -31,8 +31,6 @@ This list was last updated on Nov. 11, 2015, and will probably be hopelessly out
   * And/or support the standard Python profiling hooks, to support cProfile
 * OSX support [*very hard*]
   * I think this is easier now, but will probably still be a bit soul-crushing.
-* (claimed) Numpy support [*medium*?]
-  * We have some fledgling numpy support.  Right now it's getting blocked on some fairly straightforward issues, but we have no idea what other issues will get turned up.
 * Pygame support [*easy*?]
   * No idea, but adding new libraries is typically straightforward at this point if they don't do anything too crazy.
 * Mercurial support [*medium*?]
