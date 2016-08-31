@@ -66,7 +66,6 @@ There are a number of important differences from CPython's runtime though:
 - most of the core dispatching functions have been reimplemented to support [rewriting](#rewriting)
 - a number of the builtin types have been reimplemented
 - we support using [C++ exceptions](#exception-handling) to throw Python exceptions
-- we use a [Garbage Collector](#garbage-collector) instead of reference counting
 - our [argument passing](#argument-passing) convention is different
 - Pyston is written in [C++](#interaction-between-c-and-python) (specifically, C++11)
 
