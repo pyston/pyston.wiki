@@ -1,20 +1,18 @@
 # Using Pyston
 
-Using Pyston should just be a matter of downloading one of our releases and running the resulting binary instead of `python`.  Please let us know on our [Discord](https://discord.gg/S7gsqnb) if you have any issues.
+Using Pyston should just be a matter of downloading one of our releases and running the resulting binary instead of `python`, though please see the following section about setuptools.  Please let us know on our [Discord](https://discord.gg/S7gsqnb) if you have any issues.
 
-## Setuptools
+## Known issue: setuptools
 
-Ubuntu ships with an old version of virtualenv which will in turn install an old version of setuptools.  We also bundle the same version of setuptools that stock CPython does, which is also fairly old.  We're going to bundle a newer version of setuptools in an upcoming release, and we may also configure pyston to load Ubuntu's apt-provided packages like the system python will.
+We discovered late in the packaging process that there are some issues with setuptools which can cause issues with installing new packages; we will fix this in an upcoming point release.  If you see an AttributeError about "install_layout", you have hit the issue.
 
-For now though, the first thing you'll want to do is upgrade setuptools:
-```
-pip-pyston install --user --upgrade setuptools
-```
-This will let you `pip-pyston install` more packages.
+Fixes, in decreasing order of recommendation:
+- Create a new virtual environment using `pyston -m venv DIR`
+- Run `pip-pyston install --user --upgrade setuptools` and then install your packages using `pip-pyston install --user`
+- Run `sudo pip install --upgrade virtualenv` (this does not work in user mode) and then use the updated `virtualenv` to create a new Pyston virtual environment
+- Use the standard Ubuntu `virtualenv` but run `pip install --upgrade setuptools` in every environment you create
 
-If you use the system provided `virtualenv`, you have two options:
-1) Run `pip install --upgrade setuptools` in virtualenvs created with the old system virtualenv binary before installing any packages
-2) Upgrade virtualenv before running it with `sudo pip install --upgrade virtualenv` (this does not work in user mode)
+Background: Ubuntu ships with an old version of virtualenv which will in turn install an old version of setuptools.  We did not change CPython's behavior of bundling an old version of setuptools, so by default `pip-pyston` will use this old bundled version.  Our plan is to bundle a newer version of setuptools in an upcoming release, and we may also include some of Ubuntu's CPython patches that they use to work around this issue.
 
 ## C extensions
 
