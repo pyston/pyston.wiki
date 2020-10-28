@@ -12,7 +12,7 @@ Fixes, in decreasing order of recommendation:
 - Run `sudo pip install --upgrade virtualenv` (this does not work in user mode) and then use the updated `virtualenv` to create a new Pyston virtual environment
 - Use the standard Ubuntu `virtualenv` but run `pip install --upgrade setuptools` in every environment you create
 
-Background: Ubuntu ships with an old version of virtualenv which will in turn install an old version of setuptools.  We did not change CPython's behavior of bundling an old version of setuptools, so by default `pip-pyston` will use this old bundled version.  Our plan is to bundle a newer version of setuptools in an upcoming release, and we may also include some of Ubuntu's CPython patches that they use to work around this issue.
+Background: Ubuntu ships with an old version of virtualenv which will in turn install an old version of setuptools.  Additionally, we did not change CPython's behavior of bundling an old version of setuptools, so by default `pip-pyston` will use this old bundled version.  Our plan is to bundle a newer version of setuptools in an upcoming release, and we may also include some of Ubuntu's CPython patches that they use to work around this issue.
 
 ## C extensions
 
