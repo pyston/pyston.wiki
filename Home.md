@@ -18,6 +18,8 @@ Background: Ubuntu ships with an old version of virtualenv which will in turn in
 
 Pyston has full API compatibility with CPython C extensions, but is configured to rebuild them when installed.  This typically just works, but there are some libraries that don't provide a way to recompile their C extensions (ex mypy, pytorch, tensorflow).  Pyston provides a mechanism for force-loading CPython extensions: pass the `PYSTON_UNSAFE_ABI=1` environment variable to Pyston.  You will need to pass this flag to `pip install` so that we will search for a CPython-compiled package, and then also pass the flag to `pyston` to enabled loading of CPython-compiled modules.  Passing this flag introduces a chance of memory corruption, which while very unlikely is a theoretical possibility, so it should only be used for testing.
 
+Our plan is to work with library distributors to produce pre-built packages for Pyston so this workaround will no longer be needed.
+
 ## Other flags
 
 We offer a couple environment variables you can use to adjust our heuristics to your workload:
