@@ -23,3 +23,7 @@ Pyston has full API compatibility with CPython C extensions, but is configured t
 We offer a couple environment variables you can use to adjust our heuristics to your workload:
 - `JIT_MIN_RUNS`: Ten times the number of function calls before we JIT a function.  Default: 2000
 - `JIT_MAX_MEM`: The maximum number of bytes to allocate for JIT'd code.  Default: 100MB
+
+## Other pages
+
+We have a small number of [semantic changes](https://github.com/pyston/pyston/wiki/Semantic-changes) that do not affect general Python usage but we list for completeness.
