@@ -23,8 +23,8 @@ Our plan is to work with library distributors to produce pre-built packages for 
 ## Other flags
 
 We offer a couple environment variables you can use to adjust our heuristics to your workload:
-- `JIT_MIN_RUNS`: Ten times the number of function calls before we JIT a function.  Default: 2000
-- `JIT_MAX_MEM`: The maximum number of bytes to allocate for JIT'd code.  Default: 100MB
+- `JIT_MIN_RUNS`: Ten times the number of function calls before we JIT a function.  Type: integer. Default: 2000
+- `JIT_MAX_MEM`: The maximum number of bytes to allocate for JIT'd code.  Type: integer. Default: 100000000 (100MB)
 
 ## Other pages
 
