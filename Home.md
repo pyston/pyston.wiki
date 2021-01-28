@@ -7,10 +7,12 @@ Using Pyston should just be a matter of downloading one of our releases and runn
 We recommend setting up a virtual environment for using Pyston, though it is also possible to install system-wide pyston packages using `pip-pyston`.
 
 Options in decreasing order of recommendation:
-- Create a new virtual environment using `pyston -m venv DIR`
-- Run `pip-pyston install --user --upgrade setuptools` and then install your packages using `pip-pyston install --user`
+- Create a new virtual environment using `pyston -m venv DIR` then use `DIR/bin/pip` to install packages
+- Install your packages using `pip-pyston install --user`
 - Run `sudo pip install --upgrade virtualenv` (this does not work in user mode) and then use the updated `virtualenv` to create a new Pyston virtual environment
 - Use the system-provided `virtualenv`, but on Ubuntu you may have to run `$env/bin/pip install --upgrade setuptools` if your system virtualenv comes from the `python3-virtualenv` package which is fairly old
+
+`pipenv` should also work though the Pyston authors are unfamiliar with it.
 
 ## C extensions
 
