@@ -2,17 +2,15 @@
 
 Using Pyston should just be a matter of downloading one of our releases and running the resulting binary instead of `python`, though please see the following section about setuptools.  Please let us know on our [Discord](https://discord.gg/S7gsqnb) if you have any issues.
 
-## Known issue: setuptools
+## Virtual environment
 
-We discovered late in the packaging process that there are some issues with setuptools which can cause issues with installing new packages; we will fix this in an upcoming point release.  If you see an AttributeError about "install_layout", you have hit the issue.
+We recommend setting up a virtual environment for using Pyston, though it is also possible to install system-wide pyston packages using `pip-pyston`.
 
-Fixes, in decreasing order of recommendation:
+Options in decreasing order of recommendation:
 - Create a new virtual environment using `pyston -m venv DIR`
 - Run `pip-pyston install --user --upgrade setuptools` and then install your packages using `pip-pyston install --user`
 - Run `sudo pip install --upgrade virtualenv` (this does not work in user mode) and then use the updated `virtualenv` to create a new Pyston virtual environment
-- Use the standard Ubuntu `virtualenv` but run `pip install --upgrade setuptools` in every environment you create
-
-Background: Ubuntu ships with an old version of virtualenv which will in turn install an old version of setuptools.  Additionally, we did not change CPython's behavior of bundling an old version of setuptools, so by default `pip-pyston` will use this old bundled version.  Our plan is to bundle a newer version of setuptools in an upcoming release, and we may also include some of Ubuntu's CPython patches that they use to work around this issue.
+- Use the system-provided `virtualenv`, but on Ubuntu you may have to run `$env/bin/pip install --upgrade setuptools` if your system virtualenv comes from the `python3-virtualenv` package which is fairly old
 
 ## C extensions
 
