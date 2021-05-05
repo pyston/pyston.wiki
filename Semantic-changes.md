@@ -1,14 +1,26 @@
-While we aim to be 100% compatible with CPython, there are some very minor things that we changed in Pyston:
-- You cannot change the default frame evaluation function, since we use that to insert our JIT
-- gdb macros need to be updated
-- We make use of co_extra according to spec, but this usage is detectable and triggered a bug in CPython's test suite
-- We added fields to PyCodeObject, PyModuleObject, PyDictObject, and PyHeapTypeObject
-- We assume tp_flags does not change (except for VALID_VERSION_TAG)
+## Notable changes
 
-We also changed some things that we consider implementation-dependent:
+Pyston is API-compatible with stock Python but not ABI-compatible, which means that you will need to recompile extension modules.  This should "just work", but there are some libraries (tensorflow, pytorch) that do not provide automatic ways of recompiling due to the difficulty of building those extensions.  We'll be working with the library maintainers to produce builds for Pyston.
+
+We removed a number of debugging features from Python since they are costly even when not used:
+- Recursion-limit checking has been removed.  If you have an infinite recursion you will now get a segfault when the C stack gets to a maximum size.
+- TraceMalloc has been removed
+- Allocator hooks have been removed
+- PyErr_BadInternalCall has been removed
+- _Py_CheckFunctionResult has been removed
+
+We think of Pyston as an "optimized build" in the same way that an optimized binary will be harder to debug than a debug-enabled binary.  If you want the removed features you can use the "debug build" of stock Python because they are interchangeable.
+
+## Minor changes
+
+We changed some things that we consider implementation-dependent:
 - The number of comparisons done during attribute lookups
 - The amount and order of memory allocation calls
 - The exact format of certain error messages
 - We allow bytecodes to run between settrace callbacks if they cannot cause arbitrary behavior
+- gdb macros need to be updated
 
-The most noticeable compatibility difference between Pyston and CPython is that we changed the compatibility tags out of an abundance of caution, which means that C extensions are forced to recompile.  In theory this should not affect any semantics since we will build extensions with exactly the same behavior as CPython.  But as a practical note, some groups distribute packages that are not what you would get when building them yourself, and you will see this difference with Pyston.  (You will get the same results as if you did `pip install --no-binary` with CPython)
+We have some changes that are theoretically visible but should only matter if you poke around at the Python internals:
+- You cannot change the default frame evaluation function, since we use that to insert our JIT
+- We added fields to PyCodeObject, PyModuleObject, PyDictObject, and PyHeapTypeObject (we are API compatible but not ABI compatible)
+- We assume tp_flags does not change (except for VALID_VERSION_TAG)
