@@ -1,4 +1,4 @@
-Quick pyperformance comparison of ubuntu 20.04 cpython 3.8 vs pyston v2.2 on my Ryzen2 machine
+Quick pyperformance comparison of ubuntu 20.04 cpython 3.8 vs pyston v2.2 on my AMD Ryzen 9 3900X machine
 ```
 cpython_20.04.json
 ==================
