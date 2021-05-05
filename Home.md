@@ -2,6 +2,8 @@
 
 Using Pyston should just be a matter of downloading one of our releases and running the resulting binary instead of `python`, though please see the following section about setuptools.  Please let us know on our [Discord](https://discord.gg/S7gsqnb) or GitHub issues if you have any issues.
 
+Pyston currently only works on x86_64 systems.
+
 ## Virtual environment
 
 We recommend setting up a virtual environment for using Pyston, though it is also possible to install system-wide pyston packages using `pip-pyston`.
