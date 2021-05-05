@@ -1,6 +1,6 @@
 # Using Pyston
 
-Using Pyston should just be a matter of downloading one of our releases and running the resulting binary instead of `python`, though please see the following section about setuptools.  Please let us know on our [Discord](https://discord.gg/S7gsqnb) if you have any issues.
+Using Pyston should just be a matter of downloading one of our releases and running the resulting binary instead of `python`, though please see the following section about setuptools.  Please let us know on our [Discord](https://discord.gg/S7gsqnb) or GitHub issues if you have any issues.
 
 ## Virtual environment
 
@@ -16,9 +16,7 @@ Options in decreasing order of recommendation:
 
 ## C extensions
 
-Pyston has full API compatibility with CPython C extensions, but is configured to rebuild them when installed.  This typically just works, but there are some libraries that don't provide a way to recompile their C extensions (ex mypy, pytorch, tensorflow).  Pyston provides a mechanism for force-loading CPython extensions: pass the `PYSTON_UNSAFE_ABI=1` environment variable to Pyston.  You will need to pass this flag to `pip install` so that we will search for a CPython-compiled package, and then also pass the flag to `pyston` to enabled loading of CPython-compiled modules.  Passing this flag introduces a chance of memory corruption, which while very unlikely is a theoretical possibility, so it should only be used for testing.
-
-Our plan is to work with library distributors to produce pre-built packages for Pyston so this workaround will no longer be needed.
+Pyston has full API compatibility with CPython C extensions, but is configured to rebuild them when installed.  This typically just works, but there are some libraries that don't provide a way to automatically recompile their C extensions (ex mypy, pytorch, tensorflow).  Our plan is to work with library distributors to produce Pyston builds of these libraries.
 
 ## Other flags
 
@@ -28,4 +26,4 @@ We offer a couple environment variables you can use to adjust our heuristics to 
 
 ## Other pages
 
-We have a small number of [semantic changes](https://github.com/pyston/pyston/wiki/Semantic-changes) that do not affect general Python usage but we list for completeness.
+We have a small number of [semantic changes](https://github.com/pyston/pyston/wiki/Semantic-changes) that should not affect general usage but are listed for completeness.
