@@ -2,7 +2,7 @@
 
 Pyston is API-compatible with stock Python but not ABI-compatible, which means that you will need to recompile extension modules.  This should "just work", but there are some libraries (tensorflow, pytorch) that do not provide automatic ways of recompiling due to the difficulty of building those extensions.  We'll be working with the library maintainers to produce builds for Pyston.
 
-We removed a number of debugging features from Python since they are costly even when not used:
+We removed a number of debugging features from Python since they are costly even when not used. These are mostly used to debug the operation of CPython itself, not debug user code, and we believe can be turned off for production use:
 - TraceMalloc has been removed
 - Allocator hooks have been removed
 - PyErr_BadInternalCall has been removed
