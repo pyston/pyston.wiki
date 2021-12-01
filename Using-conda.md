@@ -2,6 +2,11 @@ conda is currently the easiest way to install C extensions for Pyston. Pyston ce
 
 The easiest way to get started using Pyston with conda is to use our [installer](https://github.com/pyston/pyston/releases/download/pyston_2.3.1/PystonConda-1.0-Linux-x86_64.sh).
 
+We offer a docker image with this installer pre-installed, so you can just run:
+```
+docker run -it pyston/conda bash
+```
+
 You can also do the following in an existing conda installation:
 
 ```
