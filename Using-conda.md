@@ -1,6 +1,6 @@
 conda is currently the easiest way to install C extensions for Pyston. Pyston certainly supports compiling from source and using other tools such as pip, but if you want to use an essentially-impossible-to-compile-yourself library such as Tensorflow, our pre-built conda packages may be your best option for now.
 
-The easiest way to get started using Pyston with conda is to use our [installer](https://github.com/pyston/pyston/releases/download/pyston_2.3.2/PystonConda-1.1-Linux-x86_64.sh).
+The easiest way to get started using Pyston with conda is to use our [installer for x86_64](https://github.com/pyston/pyston/releases/download/pyston_2.3.3/PystonConda-1.2-Linux-x86_64.sh) or [ARM64](https://github.com/pyston/pyston/releases/download/pyston_2.3.3/PystonConda-1.2-Linux-aarch64.sh).
 
 We offer a docker image with this installer pre-installed, so you can just run:
 ```
