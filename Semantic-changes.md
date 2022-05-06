@@ -25,3 +25,15 @@ We have some changes that are theoretically visible but should only matter if yo
 - You cannot change the default frame evaluation function, since we use that to insert our JIT
 - We added fields to PyCodeObject, PyModuleObject, PyDictObject, and PyHeapTypeObject (we are API compatible but not ABI compatible)
 - We assume tp_flags does not change (except for VALID_VERSION_TAG)
+
+&nbsp;
+
+Pyston has slightly different semantics about when external updates to a frame's locals become visible to that frame. In particular this code:
+
+```python
+def f():
+  x = 0
+  print(x, change_x_to_1(), x)
+```
+
+prints `0, None, 1` in CPython, and in certain rare cases can print `1, None, 1` in Pyston.
