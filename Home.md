@@ -1,8 +1,12 @@
-# Using Pyston
+# Using Pyston-lite
 
-Using Pyston should just be a matter of downloading one of our releases and running the resulting binary instead of `python`, though please see the following section about setuptools.  Please let us know on our [Discord](https://discord.gg/S7gsqnb) or GitHub issues if you have any issues.
+Using pyston-lite is simply a matter of running `pip install pyston_lite_autoload`, which will install and enable Pyston for all future runs in that environment.
 
-Pyston currently only works on x86_64 systems.
+# Using Pyston-full
+
+Using pyston-full should just be a matter of downloading one of our releases and running the resulting binary instead of `python`, though please see the following section about setuptools.  Please let us know on our [Discord](https://discord.gg/S7gsqnb) or GitHub issues if you have any issues.
+
+Pyston currently only works on x86_64 and amd64 systems.
 
 ## Virtual environment
 
