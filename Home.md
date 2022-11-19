@@ -2,6 +2,16 @@
 
 Using pyston-lite is simply a matter of running `pip install pyston_lite_autoload`, which will install and enable Pyston for all future runs in that environment.
 
+## Benchmarking
+
+Benchmarking pyston-lite using the standard pyperformance tool is a bit tricky, because pyperformance runs benchmarks in separate virtual environments, which won't contain pyston-lite even if pyperformance itself is running under pyston-lite. To properly benchmark pyston-lite, one can use our wrapper script run_pyperformance.py:
+
+```
+git clone https://github.com/pyston/python-macrobenchmarks/
+
+EXTRA_WHEELS=pyston_lite python3 python-macrobenchmarks/run_pyperformance.py run
+```
+
 # Using Pyston-full
 
 Using pyston-full should just be a matter of downloading one of our releases and running the resulting binary instead of `python`, though please see the following section about setuptools.  Please let us know on our [Discord](https://discord.gg/S7gsqnb) or GitHub issues if you have any issues.
